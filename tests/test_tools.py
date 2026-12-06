@@ -665,3 +665,17 @@ def test_no_private_words_anywhere_in_the_repo():
         text = path.read_bytes().decode("utf-8", "ignore").lower()
         found += [f"{name}: {w}" for w in PRIVATE if re.search(whole_word(w), text)]
     assert not found, found
+
+
+def test_fine_print_shows_once_on_the_crate_guide_only(tmp_path):
+    """The parts-and-steps disclaimer lives in kit/disclaimer.yaml and appears once, beside the shopping lists."""
+    build_site.build(tmp_path)
+    d = yaml.safe_load((ROOT / "kit/disclaimer.yaml").read_text())
+    text = d["text"].format(age=d["age"])
+    crate = (tmp_path / "crate.html").read_text()
+    assert crate.count(build_site.e(text)) == 1
+    for claim in ("recommendations only", "mistakes", "supervise", "Suggested age", "no warranty", "Nothing is sold"):
+        assert claim in text
+    for f in tmp_path.rglob("*.html"):
+        if f.name != "crate.html":
+            assert "recommendations only" not in f.read_text(), f

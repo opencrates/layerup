@@ -425,6 +425,12 @@ KIND_NAME = {"firmware": "Firmware", "design": "Printed-part designs", "print-li
              "lesson": "Design lessons", "doc": "Printables for the box"}
 
 
+def disclaimer_html() -> str:
+    """The fine print beside the shopping lists, from kit/disclaimer.yaml (the one place its words live)."""
+    d = yaml.safe_load((KIT / "disclaimer.yaml").read_text())
+    return f'<p class="fine">{e(d["text"].format(age=d["age"]))}</p>'
+
+
 def crate_page(parts_doc, features, missions, books: set[int] | None = None, bench: dict | None = None) -> str:
     """The grown-up's guide to running LayerUp at home: the year, the monthly rhythm, each box as one order per
     store with how early to order, the cost trade-offs, and how to help. Every number comes from parts.yaml."""
@@ -506,7 +512,7 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None, ben
     books_txt = (f"Mission {', '.join(str(n) for n in sorted(books))} has a draft mission book to print; the others are still being written."
                  if books else "The mission books are still being written.")
     tpl = (ROOT / "site/templates/crate.html").read_text()
-    for k, v in {"STATUS": e(status_line(missions, bench)), "YEAR": crates, "TILES": tiles, "BOXES": "".join(cards),
+    for k, v in {"STATUS": e(status_line(missions, bench)), "YEAR": crates, "TILES": tiles, "BOXES": "".join(cards), "DISCLAIMER": disclaimer_html(),
                  "SAVE": save_html, "TESTS": tests or "<li>None right now.</li>", "PLANNED": planned or "<li>None right now.</li>",
                  "BOOKS": e(books_txt), "LONGEST": weeks(longest)}.items():
         tpl = tpl.replace(f"<!--{k}-->", v)
