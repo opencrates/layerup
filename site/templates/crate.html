@@ -30,6 +30,12 @@ p{margin:0}
 .kicker{font-weight:800;color:var(--accent)}
 .hero{background:var(--night);color:#EEE9F7;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px)}
 .hero .lede{color:#CFC3E3}.hero .kicker{color:var(--glow)}.hero a{color:var(--glow)}
+.cta-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--glow);color:var(--night);font-weight:800;font-size:18px;text-decoration:none;border:2px solid var(--glow)}
+.hero a.cta-btn,.cta-band a.cta-btn{color:var(--night)}.cta-btn:hover{filter:brightness(1.1)}
+.cta-row{margin:22px 0 0}
+@media print{.cta-row,.cta-band{display:none}}
+.cta-band{background:var(--night);color:#fff;padding:clamp(32px,5vw,56px) 0;text-align:center}
+.cta-band h2{color:#fff}.cta-band p{margin:10px auto 22px;max-width:46ch;color:#D8E2EE}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
 .who{border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
 .who.you{background:#2A1D40;border:1px solid #46336A}.who.kid{background:#2E2414;border:1px solid #5C4426}
@@ -130,6 +136,7 @@ footer p{margin-top:8px}
     <h1>Run your own LayerUp crate</h1>
     <p class="lede" style="margin-top:14px">LayerUp is a year of 3D-printing missions, one box a month. In the first box your kid builds a real printer from a kit, the Original Prusa MK4S, and every box after that gives the same printer a new power. There's no company behind it: you put each box together, and your kid builds what's inside. This page has what you need for both, box by box, at whatever pace suits your family.</p>
     <p class="status"><b>Where it stands:</b> <!--STATUS--></p>
+    <p class="cta-row"><a class="cta-btn" href="https://opencrates.org/updates/">Tell us what you'd build</a></p>
     <div class="two">
       <div class="who you">
         <span class="tag">You make the crate</span>
@@ -196,6 +203,14 @@ footer p{margin-top:8px}
   </div>
 </section>
 
+<section class="cta-band" aria-labelledby="cta1">
+  <div class="wrap">
+    <h2 id="cta1">Would you build LayerUp?</h2>
+    <p>Tell us, and we'll keep you posted as it comes together. It takes a minute, and you don't need an account.</p>
+    <a class="cta-btn" href="https://opencrates.org/updates/">Tell us what you'd build</a>
+  </div>
+</section>
+
 <section class="band" id="save">
   <div class="wrap">
     <div class="head">
@@ -220,6 +235,14 @@ footer p{margin-top:8px}
       <div class="card"><h3>Design what's missing</h3><p>LayerUp promises these, and none of them exist yet:</p><ul class="list"><!--PLANNED--></ul></div>
       <div class="card"><h3>Write a mission book</h3><p><!--BOOKS--> If your family builds a mission, your notes and photos are how its book gets written.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta2">
+  <div class="wrap">
+    <h2 id="cta2">Get updates when LayerUp moves</h2>
+    <p>Leave an email if you like, and tell us what you'd build. Updates only, never shared.</p>
+    <a class="cta-btn" href="https://opencrates.org/updates/">Get updates</a>
   </div>
 </section>
 
