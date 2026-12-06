@@ -1,0 +1,23 @@
+mission: 11
+name: Five Colors, Part 2
+rank: Master Builder
+color: '#7A2A55'
+page:
+  tile: Prints in up to five colors
+  pitch: Tune the unit up to all five colors.
+  project: A small five-color fidget dragon (about 6 hours) and a world map with every ocean in blue.
+  design_lesson: Paint your own design in five colors.
+  keep: A printer that prints in five colors, built and tuned by you.
+  label: About 3 hours, plus long prints
+  grown_up_steps: Adult nearby; start long prints in the morning
+  tool_bin: Color swatches
+  box_items:
+  - 3 more color spools
+  - Tuning guide
+  - Calibration models
+features:
+- lesson-11
+- print-list-11
+guide:
+  status: not-written
+  steps: []

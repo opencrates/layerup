@@ -1,0 +1,25 @@
+mission: 5
+name: Flex & Tough
+rank: Designer
+color: '#2E7D4F'
+page:
+  tile: Prints bendy and outdoor-tough parts
+  pitch: A satin print sheet and a filament dryer for bendy and tough plastics.
+  project: A bendy phone case, a bike light mount, and rover tires for Mission 7.
+  design_lesson: Design a phone case sized to your own phone.
+  keep: Parts that bend, grip, and survive outside.
+  label: About 1 hour
+  grown_up_steps: None
+  tool_bin: Glue stick
+  box_items:
+  - TPU (rubbery)
+  - PETG (tough)
+  - Satin print sheet
+  - Filament dryer
+  - Glue stick
+features:
+- lesson-05
+- print-list-05
+guide:
+  status: not-written
+  steps: []

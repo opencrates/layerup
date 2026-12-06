@@ -1,0 +1,15 @@
+# LayerUp's four ranks: three missions each. Finishing a rank earns an engraved plate that bolts onto the printer.
+# (Called ranks, not levels, so they never get mixed up with the three levels inside a mission, as in Skywave.)
+ranks:
+- name: Builder
+  first: 1
+  last: 3
+- name: Designer
+  first: 4
+  last: 6
+- name: Engineer
+  first: 7
+  last: 9
+- name: Master Builder
+  first: 10
+  last: 12

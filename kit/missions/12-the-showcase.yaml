@@ -1,0 +1,25 @@
+mission: 12
+name: The Showcase
+rank: Master Builder
+color: '#7A2A55'
+page:
+  tile: Prints things for other people
+  pitch: The engraved Master Builder plate, bolted on when you finish. This month you use every power.
+  project: Design one product that uses at least two of your printer's powers. Print ten and give them away, then publish
+    it from a parent's account.
+  design_lesson: Design your Showcase product from scratch.
+  keep: Your first published design, and a part printed for a friend who's building too.
+  label: A whole month
+  grown_up_steps: Parent owns the publishing account
+  tool_bin: Gift labels
+  box_items:
+  - Gift boxes
+  - Labels
+  - Filament in your colors
+  - Master Builder rank plate
+features:
+- lesson-12
+- print-list-12
+guide:
+  status: not-written
+  steps: []

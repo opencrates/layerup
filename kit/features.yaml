@@ -1,0 +1,240 @@
+# Everything LayerUp promises a kid or a grown-up that LayerUp itself has to deliver: firmware, printed-part
+# designs, Print Lists, design lessons and printable docs. (What Prusa's printer does on its own isn't listed.)
+# status: planned -> built (the file is in this repo at `path`) -> bench-tested -> family-tested.
+# kind: firmware | design | print-list | lesson | doc. tools/check.py fails if a feature marked built has no file at
+# its path, or if a mission file and this list disagree about which mission owns a feature.
+features:
+- id: builders-log
+  mission: 1
+  kind: doc
+  title: 'Builder''s log: a printable notebook with a page per mission'
+  path: docs/builders-log/
+  status: planned
+- id: first-print
+  mission: 1
+  kind: print-list
+  title: 'Named first print: a 15-minute nameplate, pre-sliced on the USB drive'
+  path: prints/first-print/
+  status: planned
+- id: lesson-01
+  mission: 1
+  kind: lesson
+  title: Design lesson for Mission 1
+  path: lessons/m01.md
+  status: planned
+- id: print-list-01
+  mission: 1
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 1''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m01/
+  status: planned
+- id: fix-it-tickets
+  mission: 2
+  kind: doc
+  title: 'Fix-it ticket pad: a printable pad for family requests'
+  path: docs/fix-it-tickets/
+  status: planned
+- id: lesson-02
+  mission: 2
+  kind: lesson
+  title: Design lesson for Mission 2
+  path: lessons/m02.md
+  status: planned
+- id: print-list-02
+  mission: 2
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 2''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m02/
+  status: planned
+- id: camera-mounts
+  mission: 3
+  kind: design
+  title: Camera mount and light-bar clips the printer prints for itself
+  path: designs/camera-mounts/
+  status: planned
+- id: rank-plates
+  mission: 3
+  kind: design
+  title: Rank plate artwork for the four engraved plates
+  path: designs/rank-plates/
+  status: planned
+- id: lesson-03
+  mission: 3
+  kind: lesson
+  title: Design lesson for Mission 3
+  path: lessons/m03.md
+  status: planned
+- id: print-list-03
+  mission: 3
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 3''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m03/
+  status: planned
+- id: filter-box
+  mission: 4
+  kind: design
+  title: Filter box that clips to the enclosure, with a HEPA and carbon filter and a quiet fan
+  path: designs/filter-box/
+  status: planned
+- id: lesson-04
+  mission: 4
+  kind: lesson
+  title: Design lesson for Mission 4
+  path: lessons/m04.md
+  status: planned
+- id: print-list-04
+  mission: 4
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 4''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m04/
+  status: planned
+- id: lesson-05
+  mission: 5
+  kind: lesson
+  title: Design lesson for Mission 5
+  path: lessons/m05.md
+  status: planned
+- id: print-list-05
+  mission: 5
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 5''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m05/
+  status: planned
+- id: air-readout
+  mission: 6
+  kind: firmware
+  title: Air readout for the enclosure
+  path: firmware/brain/
+  status: planned
+- id: fix-button
+  mission: 6
+  kind: firmware
+  title: Fix button that counts fix-it tickets
+  path: firmware/brain/
+  status: planned
+- id: printer-brain
+  mission: 6
+  kind: firmware
+  title: 'Brain firmware: reads the printer''s status from PrusaLink and turns the light green when a print is done'
+  path: firmware/brain/
+  status: planned
+- id: spool-scale
+  mission: 6
+  kind: firmware
+  title: 'Spool scale: how much filament is left'
+  path: firmware/brain/
+  status: planned
+- id: lesson-06
+  mission: 6
+  kind: lesson
+  title: Design lesson for Mission 6
+  path: lessons/m06.md
+  status: planned
+- id: print-list-06
+  mission: 6
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 6''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m06/
+  status: planned
+- id: rover-body
+  mission: 7
+  kind: design
+  title: Starter rover body, for kids who want one before designing their own
+  path: designs/rover-body/
+  status: planned
+- id: rover-firmware
+  mission: 7
+  kind: firmware
+  title: 'Rover firmware: drive it from a parent''s phone'
+  path: firmware/rover/
+  status: planned
+- id: lesson-07
+  mission: 7
+  kind: lesson
+  title: Design lesson for Mission 7
+  path: lessons/m07.md
+  status: planned
+- id: print-list-07
+  mission: 7
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 7''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m07/
+  status: planned
+- id: belt-gauge
+  mission: 8
+  kind: design
+  title: Printed belt tension gauge
+  path: designs/belt-gauge/
+  status: planned
+- id: pen-holder
+  mission: 8
+  kind: design
+  title: Pen tool holder that clips to the print head
+  path: designs/pen-holder/
+  status: planned
+- id: lesson-08
+  mission: 8
+  kind: lesson
+  title: Design lesson for Mission 8
+  path: lessons/m08.md
+  status: planned
+- id: print-list-08
+  mission: 8
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 8''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m08/
+  status: planned
+- id: lesson-09
+  mission: 9
+  kind: lesson
+  title: Design lesson for Mission 9
+  path: lessons/m09.md
+  status: planned
+- id: print-list-09
+  mission: 9
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 9''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m09/
+  status: planned
+- id: mmu-troubleshooting
+  mission: 10
+  kind: doc
+  title: Troubleshooting page for the five-color unit, from real build failures
+  path: docs/mmu-troubleshooting.md
+  status: planned
+- id: lesson-10
+  mission: 10
+  kind: lesson
+  title: Design lesson for Mission 10
+  path: lessons/m10.md
+  status: planned
+- id: print-list-10
+  mission: 10
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 10''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m10/
+  status: planned
+- id: lesson-11
+  mission: 11
+  kind: lesson
+  title: Design lesson for Mission 11
+  path: lessons/m11.md
+  status: planned
+- id: print-list-11
+  mission: 11
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 11''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m11/
+  status: planned
+- id: lesson-12
+  mission: 12
+  kind: lesson
+  title: Design lesson for Mission 12
+  path: lessons/m12.md
+  status: planned
+- id: print-list-12
+  mission: 12
+  kind: print-list
+  title: 'Print List: ten tested models for Mission 12''s power, sorted by how long they take, plus its tool bin'
+  path: prints/m12/
+  status: planned

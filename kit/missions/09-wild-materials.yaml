@@ -1,0 +1,24 @@
+mission: 9
+name: Wild Materials
+rank: Engineer
+color: '#9A4A0E'
+page:
+  tile: Prints glow, wood, and silk
+  pitch: A hardened steel nozzle for glowing and wood-filled plastics.
+  project: A glow-in-the-dark night light, wood coasters, a silk vase, and a photo lithophane lamp.
+  design_lesson: Turn a family photo into a lithophane.
+  keep: Gifts adults actually keep on the shelf.
+  label: About 1 hour
+  grown_up_steps: Hot nozzle swap
+  tool_bin: Hardened nozzle
+  box_items:
+  - Hardened nozzle
+  - Glow, wood, silk, and white spools
+  - LED tea light
+  - Engineer rank plate
+features:
+- lesson-09
+- print-list-09
+guide:
+  status: not-written
+  steps: []

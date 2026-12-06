@@ -1,0 +1,126 @@
+mission: 1
+name: Build It
+rank: Builder
+color: '#6B4FA0'
+page:
+  tile: Prints things up to 25 × 21 × 22 cm, about the size of a shoebox
+  pitch: Build the whole printer from the frame up, in chapters with a checkpoint each.
+  project: Your named first print (15 minutes, ready on the USB drive), then a backpack hook.
+  design_lesson: Change the name on your nameplate in Tinkercad.
+  keep: A working printer that's yours, with a serial-numbered nameplate and a builder's log.
+  label: 2–3 weekends
+  grown_up_steps: Co-builder at 10; first heat-up
+  tool_bin: Hex keys
+  box_items:
+  - Printer kit
+  - 3 kg PLA
+  - Tool roll
+  - Spare nozzle
+  - Builder's log
+  - Guide, USB drive and nameplate
+features:
+- builders-log
+- first-print
+- lesson-01
+- print-list-01
+guide:
+  # draft: written, not yet built by a test family. ready: every step verified by at least one family.
+  status: draft
+  grown_up_prep: >-
+    Clear a sturdy table about 55 by 55 cm in a room you can air out, not a bedroom, with a smoke alarm nearby. Open Prusa's assembly manual for the MK4S kit (help.prusa3d.com) on a laptop or tablet. Install PrusaSlicer, Prusa's free slicer, on your computer. Plan two or three weekend sessions: Prusa quotes about 8 hours for an adult, so with a 10-12-year-old plan 12-16.
+  manual: https://help.prusa3d.com/manual/original-prusa-mk4s-kit-assembly_2167
+  steps:
+  - id: m01-s01
+    title: Check the box
+    who: together
+    minutes: 20
+    parts: [m01-printer-kit, m01-pla-3kg, m01-tool-roll, m01-spare-nozzle, m01-guide-usb-nameplate, m01-builders-log]
+    text: >-
+      Open the printer kit and lay it out next to Prusa's assembly manual on a screen. Tick off the rest of the box: the PLA, the tool roll, the spare nozzle, the USB drive and nameplate, and the builder's log. Keep small parts in a bowl so nothing rolls away.
+    check: Every part on the list is on the table, and the manual is open.
+    verify: How Prusa packs and labels the kit's bags, from a real unboxing (bench test kid-builds-mk4s).
+  - id: m01-s02
+    title: Read the introduction together
+    who: together
+    minutes: 30
+    text: >-
+      Chapter 1 of Prusa's manual, Introduction, comes before any building. Read it together, then agree how you'll work: the kid reads each step out loud and does it, and the grown-up checks it against the manual's photos.
+    check: You both know which tools come in the kit and how a step in the manual is laid out.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s03
+    title: 'Chapter 2: Frame assembly'
+    who: grown-up helps
+    minutes: 90
+    text: >-
+      Follow chapter 2 of Prusa's manual, Frame assembly. It builds the frame. Take a break between chapters; each one ends at a good place to stop.
+    check: Every step of chapter 2 is done and matches the manual's photos.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s04
+    title: 'Chapter 3: X-axis and X-carriage assembly'
+    who: grown-up helps
+    minutes: 120
+    text: >-
+      Follow chapter 3 of Prusa's manual, X-axis and X-carriage assembly. It builds the X-axis and the X-carriage, which carries the print head side to side. Take a break between chapters; each one ends at a good place to stop.
+    check: Every step of chapter 3 is done and matches the manual's photos.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s05
+    title: 'Chapter 4: Z-axis assembly'
+    who: grown-up helps
+    minutes: 90
+    text: >-
+      Follow chapter 4 of Prusa's manual, Z-axis assembly. It builds the Z-axis, which lifts the print head. Take a break between chapters; each one ends at a good place to stop.
+    check: Every step of chapter 4 is done and matches the manual's photos.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s06
+    title: 'Chapter 5: Nextruder assembly'
+    who: grown-up helps
+    minutes: 150
+    text: >-
+      Follow chapter 5 of Prusa's manual, Nextruder assembly. It builds the Nextruder, the print head that pushes and melts the plastic. Take a break between chapters; each one ends at a good place to stop.
+    check: Every step of chapter 5 is done and matches the manual's photos.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s07
+    title: 'Chapter 6: xLCD assembly'
+    who: kid
+    minutes: 45
+    text: >-
+      Follow chapter 6 of Prusa's manual, xLCD assembly. It builds the screen and its knob. Take a break between chapters; each one ends at a good place to stop.
+    check: Every step of chapter 6 is done and matches the manual's photos.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s08
+    title: 'Chapter 7: Y-carriage and Heatbed assembly'
+    who: grown-up helps
+    minutes: 120
+    text: >-
+      Follow chapter 7 of Prusa's manual, Y-carriage and Heatbed assembly. It builds the Y-carriage and the heatbed, the hot plate the print sits on. Take a break between chapters; each one ends at a good place to stop.
+    check: Every step of chapter 7 is done and matches the manual's photos.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s09
+    title: 'Chapter 8: Preflight check'
+    who: grown-up helps
+    minutes: 60
+    text: >-
+      Follow chapter 8 of Prusa's manual, Preflight check. The printer heats up for the first time here, so a grown-up stays beside it for this whole chapter and the kid keeps hands off the nozzle and bed.
+    check: The printer finishes its own first-start checks without an error.
+    verify: Minutes and who does what are a guess until a kid builds one (bench test kid-builds-mk4s).
+  - id: m01-s10
+    title: Your named first print
+    who: together
+    minutes: 30
+    parts: [m01-guide-usb-nameplate]
+    features: [first-print]
+    text: >-
+      Put the USB drive in the printer and pick the nameplate with your name on it. It takes about 15 minutes. Watch the first layer go down: it should be flat and stuck to the sheet everywhere.
+    check: Your nameplate comes off the sheet in one piece with every letter readable.
+    bench: [named-first-print]
+    verify: The 15-minute nameplate isn't sliced or tested yet (bench test named-first-print).
+  - id: m01-s11
+    title: Start your builder's log and tool tray
+    who: kid
+    minutes: 15
+    parts: [m01-builders-log, m01-spare-nozzle, m01-pla-3kg, m01-tool-roll]
+    features: [builders-log, print-list-01]
+    text: >-
+      Write today's date and your printer's serial number on the first page of the builder's log. Print the hex-key bin from the Mission 1 Print List, then put the hex keys and the spare nozzle in it.
+    check: The log has its first page, and the hex keys and spare nozzle have a home.
+    verify: The tool bin and the log aren't designed yet.

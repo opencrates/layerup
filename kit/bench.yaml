@@ -1,0 +1,65 @@
+# Bench tests: things to prove on a real LayerUp build before a family relies on them.
+# Nobody has built LayerUp yet, so every test is open. A part marked price_status: test names the test that will
+# prove it (`bench:`), and so does any guide step whose "check it works" depends on one.
+# status: open -> passed (add `result:` with what was found and the date) or failed (add `result:` and fix the kit).
+tests:
+- id: kid-builds-mk4s
+  mission: 1
+  title: A kid builds the MK4S
+  what: Time a 10-12-year-old through Prusa's assembly manual with a co-builder, and note every step that needs an adult.
+  status: open
+- id: named-first-print
+  mission: 1
+  title: Named first print
+  what: Slice and test a 15-minute nameplate on a fresh build, so it prints on the first try.
+  status: open
+- id: camera
+  mission: 3
+  title: Camera
+  what: Confirm the Buddy3D camera mounts on the MK4S and what Prusa Connect offers today (snapshots, live view, time-lapse).
+  status: open
+- id: pla-in-enclosure
+  mission: 4
+  title: PLA in the enclosure
+  what: Check whether PLA jams with the door closed, and set the door-open rule to match.
+  status: open
+- id: enclosure-with-mmu3
+  mission: 4
+  title: Enclosure with the color unit
+  what: Prusa's page names room on top for the older MMU2S. Confirm the MMU3 mounts the same way, and time a kid through the enclosure build.
+  status: open
+- id: printer-brain
+  mission: 6
+  title: Printer brain
+  what: Read print status from PrusaLink's local API on an ESP32, and confirm the load-cell spool scale is accurate to about 10 g.
+  status: open
+- id: tpu-on-satin
+  mission: 5
+  title: TPU on the satin sheet
+  what: Confirm the phone case and tires release without damaging the sheet.
+  status: open
+- id: rover-power
+  mission: 7
+  title: Rover power
+  what: Confirm the motor driver and gear motors run from 4 x AA with the ESP32.
+  status: open
+- id: nozzle-swaps
+  mission: 8
+  title: Nozzle swaps
+  what: With an adult, time the hot swap to 0.6 mm and to the hardened nozzle, and write the step-by-step.
+  status: open
+- id: mmu3-on-mk4s
+  mission: 10
+  title: MMU3 on the MK4S
+  what: Build and calibrate it in two sessions, and record every failure for the troubleshooting page.
+  status: open
+- id: pen-tool
+  mission: 8
+  title: Pen tool
+  what: Design and test a pen holder for the print head, plus the drawing workflow.
+  status: open
+- id: filter-box
+  mission: 4
+  title: Filter box
+  what: Print the filter box, fit the HEPA and carbon filter and the 5 V fan, and confirm it clips to the enclosure and runs quietly. Claim no filtration percentage for it.
+  status: open

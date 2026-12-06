@@ -1,0 +1,24 @@
+mission: 10
+name: Five Colors, Part 1
+rank: Master Builder
+color: '#7A2A55'
+page:
+  tile: Prints in two colors from the unit
+  pitch: Build the five-color unit gear by gear, mount it on top, and connect it.
+  project: 'Your first two-color print from the unit: a rocket with a red nose.'
+  design_lesson: Split a model into two colors.
+  keep: The biggest build since Mission 1, already printing.
+  label: 4–8 hours, plus about 5 hours of printing
+  grown_up_steps: Adult nearby for the print-head steps
+  tool_bin: Unit tools
+  box_items:
+  - Five-color unit kit
+  - Tubes and clips
+  - 2 colors of PLA
+features:
+- mmu-troubleshooting
+- lesson-10
+- print-list-10
+guide:
+  status: not-written
+  steps: []

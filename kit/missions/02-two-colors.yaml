@@ -1,0 +1,26 @@
+mission: 2
+name: Two Colors
+rank: Builder
+color: '#6B4FA0'
+page:
+  tile: Swaps colors layer by layer and designs parts that fit
+  pitch: A starry print sheet, plus color swaps layer by layer.
+  project: Two-color name signs and keychains, measured to fit with digital calipers.
+  design_lesson: Measure something real and design a part that fits it.
+  keep: A door sign for your room and a pad of family fix-it tickets.
+  label: About 1 hour
+  grown_up_steps: Parent approves the Tinkercad account
+  tool_bin: Calipers
+  box_items:
+  - Starry print sheet
+  - Digital calipers
+  - 2 colors of PLA
+  - Fix-it ticket pad
+  - Design guide
+features:
+- fix-it-tickets
+- lesson-02
+- print-list-02
+guide:
+  status: not-written
+  steps: []

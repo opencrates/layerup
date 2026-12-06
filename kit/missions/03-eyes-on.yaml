@@ -1,0 +1,25 @@
+mission: 3
+name: Eyes On
+rank: Builder
+color: '#6B4FA0'
+page:
+  tile: Shows you how a print is going
+  pitch: A camera and light bar on mounts your printer prints for itself.
+  project: Snapshots of your prints on a phone while they run.
+  design_lesson: Design a cable clip for the camera wire.
+  keep: A printer you can check on from the kitchen.
+  label: About 1 hour
+  grown_up_steps: Parent sets up the camera account
+  tool_bin: Lens cloth
+  box_items:
+  - Printer camera
+  - LED light bar
+  - Builder rank plate
+features:
+- camera-mounts
+- rank-plates
+- lesson-03
+- print-list-03
+guide:
+  status: not-written
+  steps: []

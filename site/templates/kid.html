@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LayerUp: build a real 3D printer, then upgrade it every month</title>
+<meta name="description" content="LayerUp is an Open Crate: a kid builds a real 3D printer from a kit, then gives it a new power every month. Open source, nothing for sale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE: talks to the kid first, then hands the grown-up the facts; honest that nobody has built it yet.
+   PICTURE: one printer that grows a new power every month, in four ranks.
+   COLOUR and TYPE: LayerUp purple, one color per rank, Chakra Petch titles, Nunito text (the Open Crates type). */
+:root{color-scheme:light;--bg:#F7F5FB;--card:#fff;--ink:#1E1630;--muted:#5A5070;--line:#DDD6EA;--accent:#6B4FA0;--soft:#EFEAF7;--night:#1A1129;--glow:#C9B3F5;--warn:#8A5A0B}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151020;--card:#1F1830;--ink:#EEE9F7;--muted:#B3A8C9;--line:#352B4A;--soft:#2A2140;--accent:#B9A1EC;--night:#100A1A;--warn:#F2B84B}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,60px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding:clamp(36px,6vw,72px) 0}.band.white{background:var(--card);border-block:1px solid var(--line)}
+.head{display:grid;gap:12px;margin-bottom:28px}.lede{font-size:19px;color:var(--muted);max-width:64ch}
+.kicker{font:700 13px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.hero{background:var(--night);color:#EEE9F7;padding:clamp(40px,7vw,88px) 0}
+.hero .lede{color:#CFC3E3;margin-top:16px}.hero .kicker{color:var(--glow)}.hero a{color:var(--glow)}
+.status{margin-top:22px;background:#2A1D40;border-left:4px solid var(--warn);border-radius:8px;padding:12px 16px;color:#E2D9F0;max-width:72ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.steps div{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;gap:6px}
+.steps b{font:700 14px "JetBrains Mono",monospace;color:var(--accent)}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;list-style:none;padding:0;margin:0 0 24px}
+.ranks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid}
+.ranks b{font-family:"Chakra Petch",sans-serif;font-size:19px}.ranks span{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.mission{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.mission header{display:flex;gap:12px;align-items:center}
+.mission .n{width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 20px "Chakra Petch",sans-serif;flex:none}
+.mission .rank{font:700 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mission .unproven{font-size:14px;color:var(--warn)}
+.mission .power{background:var(--soft);border-radius:10px;padding:8px 12px}
+.mission dl{margin:0;display:grid;gap:4px;font-size:15px}.mission dt{font-weight:800}.mission dd{margin:0 0 4px;color:var(--muted)}
+.mission summary{cursor:pointer;font-weight:800;min-height:28px}.mission ul{margin:6px 0;padding-left:20px}.meta{font-size:14px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.plan .amt{font:700 40px "Chakra Petch",sans-serif;color:var(--accent)}.plan .amt small{font-size:16px;color:var(--muted)}
+.plan ul{margin:0;padding-left:20px;display:grid;gap:6px}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">LayerUp · an Open Crate · ages 10+ with a grown-up</p>
+    <h1>Build a real 3D printer. Then upgrade it every month.</h1>
+    <p class="lede">In the first box you build a real printer from a kit, the same Original Prusa MK4S grown-ups use. Every box after that gives it a new power: color swaps, a camera, a quiet enclosure, a brain that lights up when a print is done, and finally up to five colors. Along the way you design and print things you keep.</p>
+    <p class="status"><b>Where it stands:</b> <!--STATUS--> Want to help design it? See <a href="https://github.com/opencrates/layerup">LayerUp on GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="band white" id="how">
+  <div class="wrap">
+    <div class="head"><h2>One printer. A new power every month.</h2></div>
+    <div class="steps">
+      <div><b>1 · Your grown-up makes the crate</b><p>They order the box's parts, print its guide and Print List, and pack it.</p></div>
+      <div><b>2 · You build what's in it</b><p>Real building with screws, clips and plugs. The printer prints some of its own upgrade parts first.</p></div>
+      <div><b>3 · Then you use the new power</b><p>A project you keep, a design lesson (Tinkercad first, Onshape at 13), and a new bin for your tool tray.</p></div>
+      <div><b>4 · Fix-it tickets</b><p>Your family hands you requests, like a hook for the keys. You design and print the fix.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="missions">
+  <div class="wrap">
+    <div class="head"><h2>Twelve missions, four ranks</h2><p class="lede">Finish a rank and you earn an engraved plate that bolts onto your printer's frame.</p></div>
+    <ul class="ranks"><!--RANKS--></ul>
+    <div class="grid">
+<!--MISSIONS-->
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="grownups">
+  <div class="wrap">
+    <div class="head"><h2>For grown-ups</h2><p class="lede">Nothing here is for sale. You buy each box's parts yourself from the lists in the <a href="crate.html">crate guide</a>, at your own pace.</p></div>
+    <div class="plans">
+      <div class="plan"><h3>What it costs</h3><div class="amt"><!--YEAR--><small> a year in parts</small></div><ul><li>US retail, one of each, before shipping</li><li>Mission 1, the printer kit: <!--BOX1--></li><li>The biggest after the printer, <!--BIGGEST--></li><li>A typical box after Mission 1: about <!--TYPICAL--></li><li><!--UNQUOTED--> of that isn't checked at a store yet (estimates, and parts still being tested), so treat it as a starting point</li><li>Already own an MK4S? Skip most of Mission 1</li></ul></div>
+      <div class="plan"><h3>Safety rules every box keeps</h3><ul><li>PLA, PETG and TPU only, plus PLA blends with the hardened nozzle. No ABS or ASA, resin, carbon fiber, lasers or solvents</li><li>The nozzle runs at 215–290 °C and the bed at 60–85 °C: hands off while it's hot</li><li>A room you can air out, not a bedroom; the Mission 4 enclosure adds a filter box, still being designed</li><li>A smoke alarm near the printer, and someone home while it runs</li><li>The rover runs on AA batteries, with no loose lithium cells</li></ul></div>
+      <div class="plan"><h3>What you need at home</h3><ul><li>A Windows, Mac or Linux computer for the free slicer</li><li>Wi-Fi, and a parent's phone for the camera and rover</li><li>A sturdy table, about 55 by 55 cm to start</li><li>Filament after the first spools: about $15–25 a month for a busy printer</li><li>Time: Mission 1 is a co-build over two or three weekends; most boxes after that take a few hours</li></ul></div>
+    </div>
+    <p class="lede" style="margin-top:24px">Accounts stay with the parent: Tinkercad needs a parent's approval under 13, the camera and printer accounts are the parent's, and sharing designs online is optional. A pre-built printer is a fine choice if you just want prints; LayerUp is for a kid who wants to know how every part works.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">LayerUp is an <a href="https://opencrates.org/">Open Crate</a>: open-source build crates for kids. Source and kit on <a href="https://github.com/opencrates/layerup">GitHub</a> (kit content CC BY-SA 4.0, code MIT). Prusa, Original Prusa, MK4S and PrusaLink belong to Prusa Research; LayerUp isn't affiliated with them.</div>
+</footer>
+</body>
+</html>

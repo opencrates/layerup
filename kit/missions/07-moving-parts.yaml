@@ -1,0 +1,27 @@
+mission: 7
+name: Moving Parts
+rank: Engineer
+color: '#9A4A0E'
+page:
+  tile: Prints things that move
+  pitch: 'A hardware library and a second brain: bearings, magnets, springs, screws, and motors.'
+  project: A phone-driven rover with Mission 5's printed tires.
+  design_lesson: Design the rover's body.
+  keep: A rover, and a parts drawer for your own inventions.
+  label: About 2 hours, plus about 6 hours of printing
+  grown_up_steps: Parent's phone to drive it
+  tool_bin: Spare tires
+  box_items:
+  - Second ESP32 board
+  - Gear motors
+  - Motor driver
+  - Bearings and magnets
+  - AA battery pack
+features:
+- rover-body
+- rover-firmware
+- lesson-07
+- print-list-07
+guide:
+  status: not-written
+  steps: []

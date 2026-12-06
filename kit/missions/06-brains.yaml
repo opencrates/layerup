@@ -1,0 +1,30 @@
+mission: 6
+name: Brains
+rank: Designer
+color: '#2E7D4F'
+page:
+  tile: Tells you when it's done, how much filament is left, and how the air is
+  pitch: 'A tiny computer that talks to your printer: a light tower, a spool scale, and an air readout.'
+  project: A light that turns green when a print finishes, a fix button that counts your fix-it tickets, and a readout
+    of how much filament is left.
+  design_lesson: Design a case for the brain board.
+  keep: A printer that tells you when it's done.
+  label: About 1½ hours
+  grown_up_steps: Parent helps connect it to Wi-Fi
+  tool_bin: Jumper wires
+  box_items:
+  - ESP32 board
+  - Light strip
+  - Scale sensor
+  - Air sensor
+  - Designer rank plate
+features:
+- air-readout
+- fix-button
+- printer-brain
+- spool-scale
+- lesson-06
+- print-list-06
+guide:
+  status: not-written
+  steps: []

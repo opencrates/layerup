@@ -1,2 +1,9 @@
 .private-words
 .DS_Store
+.venv/
+__pycache__/
+*.pyc
+site/dist/
+.pytest_cache/
+.coverage
+htmlcov/

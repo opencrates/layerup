@@ -1,0 +1,25 @@
+mission: 4
+name: Stealth Mode
+rank: Designer
+color: '#2E7D4F'
+page:
+  tile: Prints quieter, with filtered air
+  pitch: 'Build Prusa''s own enclosure for your printer: clear walls, a door, and, we expect, room on
+    top for Mission 10''s color unit (still to confirm).'
+  project: Print the filter box that clips on, with a quiet fan and a HEPA and carbon filter inside.
+  design_lesson: Design and print a door handle with your initials.
+  keep: A quieter printer with cleaner air, and a handle that's yours.
+  label: About 3 hours of building, plus about 6 hours of printing
+  grown_up_steps: Help lifting the printer in
+  tool_bin: Filter spares
+  box_items:
+  - Original Prusa Enclosure kit
+  - HEPA and carbon filter
+  - Quiet fan
+features:
+- filter-box
+- lesson-04
+- print-list-04
+guide:
+  status: not-written
+  steps: []

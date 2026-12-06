@@ -1,0 +1,48 @@
+name: check, test, publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# One run per branch at a time. On main a newer push waits its turn, so an older commit can never publish after a
+# newer one. Pull request runs replace each other.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # tags, so the guide shows the kit version
+      - uses: astral-sh/setup-uv@v10.4.0      # this action has no major-version tag
+      - name: Keep parts, features, missions, guide and bench tests in sync
+        run: uv run --locked python tools/check.py
+      - name: The check's rules and the built site, with coverage
+        run: uv run --locked pytest --cov=tools --cov-report=term-missing:skip-covered --cov-fail-under=90
+      - name: Build the public site
+        run: uv run --locked python tools/build_site.py
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site/dist
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: [check]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

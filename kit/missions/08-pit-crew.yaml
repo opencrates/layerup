@@ -1,0 +1,28 @@
+mission: 8
+name: Pit Crew
+rank: Engineer
+color: '#9A4A0E'
+page:
+  tile: Prints big things fast, draws, and stays healthy
+  pitch: A big 0.6 mm nozzle, a maintenance kit, and a pen tool that clips to the print head.
+  project: Do a cold pull on a dirty nozzle, tighten the belts, print a big planter twice as fast, then get your printer
+    drawing.
+  design_lesson: Design a nozzle rack for your tool tray.
+  keep: A printer you can fix yourself, and one that can draw.
+  label: About 1½ hours
+  grown_up_steps: Hot nozzle swap
+  tool_bin: Pit-crew tools
+  box_items:
+  - 0.6 mm nozzle
+  - Cleaning needles
+  - Belt tension gauge
+  - Lubricant
+  - Pen tool and pens
+features:
+- belt-gauge
+- pen-holder
+- lesson-08
+- print-list-08
+guide:
+  status: not-written
+  steps: []
