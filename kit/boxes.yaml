@@ -1,0 +1,214 @@
+# LayerUp's 12 boxes: build a real 3D printer, then upgrade it every month.
+# Status: early idea. Nothing here has been built or tested yet.
+levels:
+- name: Builder
+  first: 1
+  last: 3
+- name: Designer
+  first: 4
+  last: 6
+- name: Engineer
+  first: 7
+  last: 9
+- name: Master Maker
+  first: 10
+  last: 12
+boxes:
+- box: 1
+  name: Build It
+  level: Builder
+  upgrade: Build the whole printer from the frame up, in chapters with a checkpoint each.
+  project: Your named first print (15 minutes, ready on the USB drive), then a backpack hook.
+  design_lesson: Change the name on your nameplate in Tinkercad.
+  keep: A working printer that's yours, with a serial-numbered nameplate and a builder's log.
+  build_time: 2–3 weekends
+  grown_up_steps: Co-builder at 10; first heat-up
+  new_power: Prints things up to 25 × 21 × 22 cm, about the size of a shoebox
+  tool_bin: Hex keys
+  in_the_box:
+  - Printer kit
+  - 3 kg PLA
+  - Tool roll
+  - Spare nozzle
+  - Builder's log
+- box: 2
+  name: Two Colors
+  level: Builder
+  upgrade: A starry print sheet, plus color swaps layer by layer.
+  project: Two-color name signs and keychains, measured to fit with digital calipers.
+  design_lesson: Measure something real and design a part that fits it.
+  keep: A door sign for your room and a pad of family fix-it tickets.
+  build_time: About 1 hour
+  grown_up_steps: Parent approves the Tinkercad account
+  new_power: Swaps colors layer by layer and designs parts that fit
+  tool_bin: Calipers
+  in_the_box:
+  - Starry print sheet
+  - Digital calipers
+  - 2 colors of PLA
+  - Fix-it ticket pad
+  - Design guide
+- box: 3
+  name: Eyes On
+  level: Builder
+  upgrade: A camera and light bar on mounts your printer prints for itself.
+  project: Snapshots of your prints on a phone while they run.
+  design_lesson: Design a cable clip for the camera wire.
+  keep: A printer you can check on from the kitchen.
+  build_time: About 1 hour
+  grown_up_steps: Parent sets up the camera account
+  new_power: Shows you how a print is going
+  tool_bin: Lens cloth
+  in_the_box:
+  - Printer camera
+  - LED light bar
+  - Cable clips
+  - Builder plate
+- box: 4
+  name: Stealth Mode
+  level: Designer
+  upgrade: 'Build Prusa''s own enclosure for your printer: clear walls, a door, and room for Box 10''s color unit
+    on top.'
+  project: Print the filter box that clips on, with a quiet fan and a HEPA and carbon filter inside.
+  design_lesson: Design and print a door handle with your initials.
+  keep: A quieter printer with cleaner air, and a handle that's yours.
+  build_time: About 3 hours of building, plus about 6 hours of printing
+  grown_up_steps: Help lifting the printer in
+  new_power: Prints quieter, with filtered air
+  tool_bin: Filter spares
+  in_the_box:
+  - Original Prusa Enclosure kit
+  - HEPA and carbon filter
+  - Quiet fan
+- box: 5
+  name: Flex & Tough
+  level: Designer
+  upgrade: A satin print sheet and a filament dryer for bendy and tough plastics.
+  project: A bendy phone case, a bike light mount, and rover tires for Box 7.
+  design_lesson: Design a phone case sized to your own phone.
+  keep: Parts that bend, grip, and survive outside.
+  build_time: About 1 hour
+  grown_up_steps: None
+  new_power: Prints bendy and outdoor-tough parts
+  tool_bin: Glue stick
+  in_the_box:
+  - TPU (rubbery)
+  - PETG (tough)
+  - Satin print sheet
+  - Filament dryer
+  - Glue stick
+- box: 6
+  name: Brains
+  level: Designer
+  upgrade: 'A tiny computer that talks to your printer: a light tower, a spool scale, and an air readout.'
+  project: A light that turns green when a print finishes, a fix button that counts your fix-it tickets, and a readout
+    of how much filament is left.
+  design_lesson: Design a case for the brain board.
+  keep: A printer that tells you when it's done.
+  build_time: About 1½ hours
+  grown_up_steps: Parent helps connect it to Wi-Fi
+  new_power: Tells you when it's done, how much filament is left, and how the air is
+  tool_bin: Jumper wires
+  in_the_box:
+  - ESP32 board
+  - Light strip
+  - Scale sensor
+  - Air sensor
+  - Pre-wired cables
+  - Designer plate
+- box: 7
+  name: Moving Parts
+  level: Engineer
+  upgrade: 'A hardware library and a second brain: bearings, magnets, springs, screws, and motors.'
+  project: A phone-driven rover with Box 5's printed tires.
+  design_lesson: Design the rover's body.
+  keep: A rover, and a parts drawer for your own inventions.
+  build_time: About 2 hours, plus about 6 hours of printing
+  grown_up_steps: Parent's phone to drive it
+  new_power: Prints things that move
+  tool_bin: Spare tires
+  in_the_box:
+  - Second ESP32 board
+  - Gear motors
+  - Motor driver
+  - Bearings and magnets
+  - AA battery pack
+- box: 8
+  name: Pit Crew
+  level: Engineer
+  upgrade: A big 0.6 mm nozzle, a maintenance kit, and a pen tool that clips to the print head.
+  project: Do a cold pull on a dirty nozzle, tighten the belts, print a big planter twice as fast, then make your
+    printer draw.
+  design_lesson: Design a nozzle rack for your tool tray.
+  keep: A printer you can fix yourself, and one that can draw.
+  build_time: About 1½ hours
+  grown_up_steps: Hot nozzle swap
+  new_power: Prints big things fast, draws, and stays healthy
+  tool_bin: Pit-crew tools
+  in_the_box:
+  - 0.6 mm nozzle
+  - Cleaning needles
+  - Lubricant
+  - Pen tool and pens
+- box: 9
+  name: Wild Materials
+  level: Engineer
+  upgrade: A hardened steel nozzle for glowing and wood-filled plastics.
+  project: A glow-in-the-dark night light, wood coasters, a silk vase, and a photo lithophane lamp.
+  design_lesson: Turn a family photo into a lithophane.
+  keep: Gifts adults actually keep on the shelf.
+  build_time: About 1 hour
+  grown_up_steps: Hot nozzle swap
+  new_power: Prints glow, wood, and silk
+  tool_bin: Hardened nozzle
+  in_the_box:
+  - Hardened nozzle
+  - Glow, wood, silk, and white spools
+  - LED tea light
+  - Engineer plate
+- box: 10
+  name: Five Colors, Part 1
+  level: Master Maker
+  upgrade: Build the five-color unit gear by gear, mount it on top, and connect it.
+  project: 'Your first two-color print from the unit: a rocket with a red nose.'
+  design_lesson: Split a model into two colors.
+  keep: The biggest build since Box 1, already printing.
+  build_time: 4–8 hours, plus about 5 hours of printing
+  grown_up_steps: Adult nearby for the print-head steps
+  new_power: Prints in two colors from the unit
+  tool_bin: Unit tools
+  in_the_box:
+  - Five-color unit kit
+  - Tubes and clips
+  - Build guide
+- box: 11
+  name: Five Colors, Part 2
+  level: Master Maker
+  upgrade: Tune the unit up to all five colors.
+  project: A small five-color fidget dragon (about 6 hours) and a world map with every ocean in blue.
+  design_lesson: Paint your own design in five colors.
+  keep: A printer that prints in five colors, built and tuned by you.
+  build_time: About 3 hours, plus long prints
+  grown_up_steps: Adult nearby; start long prints in the morning
+  new_power: Prints in five colors at once
+  tool_bin: Color swatches
+  in_the_box:
+  - 3 more color spools
+  - Tuning guide
+  - Calibration models
+- box: 12
+  name: The Showcase
+  level: Master Maker
+  upgrade: The engraved Master Maker plate, bolted on when you finish. This month you use every power.
+  project: Design one product that uses at least two of your printer's powers. Make ten and give them away, then
+    publish it from a parent's account.
+  design_lesson: Design your Showcase product from scratch.
+  keep: Your first published design, and a part printed for a friend who's building too.
+  build_time: A whole month
+  grown_up_steps: Parent owns the publishing account
+  new_power: Makes things for other people
+  tool_bin: Gift labels
+  in_the_box:
+  - Gift boxes
+  - Labels
+  - Master Maker plate

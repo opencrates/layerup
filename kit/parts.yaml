@@ -1,0 +1,354 @@
+# Every part for LayerUp's 12 boxes, US retail at quantity 1, checked 2026-11-24.
+# status: confirmed (maker docs or a live product page back it up), bench-test (should work; fit or
+# compatibility not shown), estimate (generic part or price not pinned down). Check prices before you order.
+checked: '2026-11-24'
+boxes:
+- box: 1
+  name: Build It
+  note: The printer works on its own after Box 3, even if you stop there.
+  rows:
+  - name: Printer kit
+    model: Original Prusa MK4S kit
+    job: Nozzle-sensor leveling, filament sensor, power-loss recovery, thermal runaway protection
+    price_usd: 657.4
+    status: confirmed
+    store: Prusa Research
+    url: https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/
+    note: In stock; ships in 4–7 business days
+  - name: PLA filament, 3 kg
+    model: Three 1 kg spools
+    job: First prints and the Print List
+    price_usd: 55
+    status: estimate
+    store: generic
+  - name: Tool roll
+    model: Flush cutters, deburring tool, spatula
+    price_usd: 15
+    status: estimate
+    store: generic
+  - name: Spare 0.4 mm nozzle
+    model: Prusa brass nozzle
+    job: The first clog shouldn't stop the year
+    price_usd: 10
+    status: estimate
+    store: Prusa Research
+  - name: Guide, USB drive, nameplate
+    model: Printed guide; pre-sliced named first print
+    price_usd: 10
+    status: estimate
+    store: generic
+  - name: Builder's log
+    model: Printed notebook, a page per box
+    job: Fix-it tally and level plate serials
+    price_usd: 3
+    status: estimate
+    store: generic
+- box: 2
+  name: Two Colors
+  rows:
+  - name: Starry print sheet
+    model: Patterned PEI sheet
+    job: Every print gets a sparkly bottom
+    price_usd: 35
+    status: estimate
+    store: generic
+  - name: Digital calipers
+    model: 150 mm stainless
+    job: Measure real objects to 0.01 mm
+    price_usd: 25
+    status: estimate
+    store: generic
+  - name: Two colors of PLA
+    model: 2 × 500 g
+    job: Color change partway through a print
+    price_usd: 25
+    status: estimate
+    store: generic
+  - name: Fix-it ticket pad
+    model: Printed pad
+    job: Family requests keep the printer in use
+    price_usd: 3
+    status: estimate
+    store: generic
+  - name: Design guide
+    model: Tinkercad lessons, then Onshape at 13+
+    job: One design lesson in every box
+    price_usd: 5
+    status: estimate
+    store: generic
+    url: https://www.onshape.com/en/education/sign-up
+- box: 3
+  name: Eyes On
+  rows:
+  - name: Camera
+    model: Prusa Buddy3D camera
+    job: Snapshots through Prusa Connect; time-lapse if supported
+    price_usd: 49.99
+    status: bench-test
+    store: Printed Solid
+    url: https://www.printedsolid.com/collections/accessories-and-upgrades
+    note: Features and MK4S mounting to confirm
+  - name: LED light bar
+    model: USB LED strip
+    job: Mount clips are printed by the printer
+    price_usd: 12
+    status: estimate
+    store: generic
+  - name: Level plate
+    model: Engraved aluminum plate
+    job: Bolts onto the printer frame when the level is earned
+    price_usd: 4
+    status: estimate
+    store: generic
+- box: 4
+  name: Stealth Mode
+  note: Prusa's own MK4S enclosure, so nothing needs designing or cutting. The kid prints the filter box and designs
+    the door handle.
+  rows:
+  - name: Enclosure
+    model: Original Prusa Enclosure for MK4S, flat-packed kit
+    job: Clear walls and door; room above for the color unit
+    price_usd: 349
+    status: bench-test
+    store: Prusa Research
+    url: https://www.prusa3d.com/product/original-prusa-mk4-s-enclosure/
+    note: Confirm the MMU3 mounts on top
+  - name: Filter and fan
+    model: HEPA + acid-free activated carbon, 5 V fan
+    job: The kid prints the filter box that clips to the enclosure
+    price_usd: 30
+    status: bench-test
+    store: generic
+    note: Filter box to design; Prusa's filtration add-on is the fallback
+  - name: Door handle
+    model: Printed by the kid
+    job: Designed with their initials
+    price_usd: 0
+    status: estimate
+    store: generic
+- box: 5
+  name: Flex & Tough
+  rows:
+  - name: TPU filament
+    model: 95A, 1 kg
+    job: Phone case, rover tires
+    price_usd: 30
+    status: estimate
+    store: generic
+  - name: PETG filament
+    model: 1 kg
+    job: Outdoor parts
+    price_usd: 22
+    status: estimate
+    store: generic
+  - name: Satin print sheet
+    model: Prusa satin sheet
+    job: Needed with PETG and TPU
+    price_usd: 39.94
+    status: confirmed
+    store: Printed Solid
+    url: https://www.printedsolid.com/collections/accessories-and-upgrades
+  - name: Filament dryer
+    model: Creality Space Pi
+    job: TPU and PETG print better dry; arrives with them
+    price_usd: 66
+    status: confirmed
+    store: Creality
+    url: https://store.creality.com/products/creality-space-pi-filament-dryer
+  - name: Glue stick
+    model: ''
+    job: Release agent so TPU and PETG don't bond to the sheet
+    price_usd: 5
+    status: estimate
+    store: generic
+- box: 6
+  name: Brains
+  rows:
+  - name: ESP32 starter kit
+    model: Freenove ESP32-S3 kit (breadboard, sensors, LEDs)
+    job: No soldering
+    price_usd: 50
+    status: estimate
+    store: generic
+    note: Price range $45–60
+  - name: Light strip
+    model: WS2812 LED stick
+    job: 'Status light: green when done'
+    price_usd: 8
+    status: estimate
+    store: generic
+  - name: Scale sensor
+    model: 5 kg load cell + HX711 board, pre-wired
+    job: Spool scale
+    price_usd: 12
+    status: bench-test
+    store: generic
+    note: Buy pre-wired so nothing needs soldering; accuracy to confirm
+  - name: Air sensor
+    model: Particle + temperature/humidity sensor, pre-wired
+    job: Air readout for the Box 4 enclosure
+    price_usd: 30
+    status: estimate
+    store: generic
+  - name: Level plate
+    model: Engraved aluminum plate
+    job: Bolts onto the printer frame when the level is earned
+    price_usd: 4
+    status: estimate
+    store: generic
+- box: 7
+  name: Moving Parts
+  rows:
+  - name: Second brain board
+    model: ESP32 dev board with headers
+    job: The rover gets its own brain, so Box 6's light tower stays put
+    price_usd: 10
+    status: estimate
+    store: generic
+  - name: Gear motors and wheels
+    model: 2 × N20 gear motors with leads attached
+    job: Tires printed in Box 5's TPU
+    price_usd: 18
+    status: bench-test
+    store: generic
+    note: Buy with pre-soldered leads
+  - name: Motor driver
+    model: TB6612 breakout with pins
+    price_usd: 6
+    status: estimate
+    store: generic
+  - name: Hardware library
+    model: Bearings, magnets, springs, M3 screws and nuts
+    job: Becomes the kid's inventing drawer
+    price_usd: 25
+    status: estimate
+    store: generic
+  - name: Battery holder
+    model: 4 × AA with switch
+    job: No loose lithium cells
+    price_usd: 8
+    status: estimate
+    store: generic
+- box: 8
+  name: Pit Crew
+  rows:
+  - name: 0.6 mm nozzle
+    model: Prusa brass
+    job: Big parts about twice as fast
+    price_usd: 15
+    status: estimate
+    store: Prusa Research
+  - name: Cleaning needles and brush
+    model: ''
+    job: Clearing clogs
+    price_usd: 8
+    status: estimate
+    store: generic
+  - name: Lubricant
+    model: Bearing grease
+    price_usd: 10
+    status: estimate
+    store: generic
+  - name: Belt tension gauge
+    model: Printed tool + guide
+    price_usd: 5
+    status: estimate
+    store: generic
+  - name: Pen tool
+    model: Printed holder + spring
+    job: Clips to the print head so the printer can draw
+    price_usd: 8
+    status: bench-test
+    store: Printables
+    url: https://printables.com/model/254002-removable-universal-pen-plotter-can-fit-any-printe
+    note: Holder to design
+  - name: Pens
+    model: Fine-line plotter pens
+    price_usd: 8
+    status: estimate
+    store: generic
+- box: 9
+  name: Wild Materials
+  rows:
+  - name: Hardened nozzle
+    model: Prusa ObXidian 0.4 mm
+    job: Glow filament wears out brass
+    price_usd: 52.9
+    status: confirmed
+    store: Prusa Research
+    url: https://www.prusa3d.com/product/prusa-nozzle-obxidian-0-4-mm-2/
+  - name: Specialty spools
+    model: Glow, wood-fill, silk (500 g each)
+    job: No carbon fiber
+    price_usd: 60
+    status: estimate
+    store: generic
+  - name: White PLA and LED tea light
+    model: 500 g white + battery tea light
+    job: Photo lithophane lamp
+    price_usd: 14
+    status: estimate
+    store: generic
+  - name: Level plate
+    model: Engraved aluminum plate
+    job: Bolts onto the printer frame when the level is earned
+    price_usd: 4
+    status: estimate
+    store: generic
+- box: 10
+  name: Five Colors, Part 1
+  rows:
+  - name: Multi-material unit
+    model: Prusa MMU3 kit for MK4S
+    job: Built, mounted and running a first two-color print in Box 10
+    price_usd: 359
+    status: bench-test
+    store: Prusa Research
+    url: https://www.prusa3d.com/product/original-prusa-mmu3
+    note: 4–8 hour build; price to confirm
+  - name: Tubes and clips
+    model: PTFE tube, buffer parts
+    job: Spool holders and buffer are printed
+    price_usd: 10
+    status: estimate
+    store: generic
+  - name: Two colors of PLA
+    model: 2 × 500 g
+    job: First two-color print
+    price_usd: 25
+    status: estimate
+    store: generic
+- box: 11
+  name: Five Colors, Part 2
+  rows:
+  - name: Three more color spools
+    model: 3 × 500 g
+    job: Up to five colors with Box 10's two
+    price_usd: 45
+    status: estimate
+    store: generic
+  - name: Calibration and tuning guide
+    model: Printed guide + test models
+    price_usd: 5
+    status: estimate
+    store: generic
+- box: 12
+  name: The Showcase
+  rows:
+  - name: Gift boxes and labels
+    model: 10 small boxes
+    job: For the ten gifts
+    price_usd: 10
+    status: estimate
+    store: generic
+  - name: Filament for the Showcase
+    model: 2 × 500 g in the kid's choice of colors
+    price_usd: 25
+    status: estimate
+    store: generic
+  - name: Level plate
+    model: Engraved aluminum plate
+    job: Bolts onto the printer frame when the level is earned
+    price_usd: 4
+    status: estimate
+    store: generic

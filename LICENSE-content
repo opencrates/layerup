@@ -1,0 +1,13 @@
+LayerUp kit content license
+
+The kit content (everything under kit/ and docs/, and README.md) is licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Copyright (c) 2026 The LayerUp contributors
+
+You may share and adapt it for any purpose, including commercially, as long as you credit
+"The LayerUp contributors" with a link to https://github.com/opencrates/layerup, say if you
+changed it, and share what you make from it under the same license.
+
+Any code in this repository is software under the MIT License in LICENSE.
