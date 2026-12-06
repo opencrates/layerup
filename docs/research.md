@@ -12,7 +12,7 @@ series was an adult partwork that ended in 2015: Eaglemoss "3D Create & Print", 
 kid precedent is GoBox: one robot that gains a part each month, for ages 13+.
 
 Bambu Lab launched MakerKids on 2026-11-18: free project lessons for families, grouped by age. Free lessons and a
-ready-made printer cover "make prints". LayerUp is about building the machine and understanding it.
+pre-built printer cover "get prints". LayerUp is about building the machine and understanding it.
 
 ## Why the Original Prusa MK4S kit
 
@@ -57,12 +57,12 @@ LayerUp's answers:
 
 PLA, PETG and TPU only: no ABS, resin, carbon fiber or lasers. UL Chemical Insights reports that HEPA-plus-carbon
 enclosures sharply cut peak particles in tests, and recommends keeping printers out of bedrooms and away from HVAC
-returns. NIOSH has similar guidance. The Box 4 filter is a LayerUp design, not the tested product, so make no
-percentage claim for it.
+returns. NIOSH has similar guidance. The Box 4 filter is a LayerUp design, not the tested product, so claim no
+percentage for it.
 
 ## Risks
 
-- **One printer maker.** The MK4S is late in its life, with the CORE One line as its successor. Keep the boxes
+- **One printer company.** The MK4S is late in its life, with the CORE One line as its successor. Keep the boxes
   defined by what they add, so the printer can change.
 - **The five-color unit.** The MMU3 is the year's hardest build, 4–8 hours plus calibration. Splitting it across two
   boxes and writing a troubleshooting page are the mitigations.

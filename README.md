@@ -13,7 +13,7 @@ around the house.
 
 > **Status: early idea. You can't run this crate today.** Its parts were researched on 2026-11-24
 > (`kit/parts.yaml`), but nobody has built LayerUp yet, and its guides, Print Lists and printed-part designs don't
-> exist. If you want to help make it real, see "What's not done" and open an issue.
+> exist. If you want to help design it, see "What's not done" and open an issue.
 
 LayerUp is part of [Open Crates](https://opencrates.org/): open-source build crates for kids. Nothing is sold here.
 A grown-up makes the crate, buying each box's parts from the list. The kid builds what's in it. LayerUp isn't
@@ -26,7 +26,7 @@ affiliated with Prusa Research.
   power, sorted by how long they take), pack the box, pick the day.
 - **Your kid upgrades the printer.** It's real building with screws, clips and plugs. The printer prints some of
   its own upgrade parts first.
-- **Then they make the project.** They use the new power to make something real, plus a design lesson that starts
+- **Then they do the project.** They use the new power to create something real, plus a design lesson that starts
   in Tinkercad and moves to Onshape at 13.
 - **Fix-it tickets.** The family hands over requests ("a hook for my keys"), and the kid designs and prints the
   fixes. Real requests from people at home are what keep a tool in use.
@@ -46,15 +46,15 @@ affiliated with Prusa Research.
 | 7 | Engineer | Moving Parts | bearings, magnets, springs, motors, and a rover with its own brain | $67 |
 | 8 | Engineer | Pit Crew | a big 0.6 mm nozzle, a maintenance kit, and a pen tool | $54 |
 | 9 | Engineer | Wild Materials | a hardened nozzle for glow-in-the-dark and wood-filled plastics | $131 |
-| 10 | Master Maker | Five Colors, Part 1 | build the five-color unit gear by gear and mount it | $394 |
-| 11 | Master Maker | Five Colors, Part 2 | tune it up to all five colors | $50 |
-| 12 | Master Maker | The Showcase | use every power on one project of your own | $39 |
+| 10 | Master Builder | Five Colors, Part 1 | build the five-color unit gear by gear and mount it | $394 |
+| 11 | Master Builder | Five Colors, Part 2 | tune it up to all five colors | $50 |
+| 12 | Master Builder | The Showcase | use every power on one project of your own | $39 |
 
 **About $2,300 in parts for the year,** at US retail on 2026-11-24 before shipping. The printer kit ($657),
 enclosure and five-color unit are most of it. Many rows are still estimates, so treat the total as a starting
 point. If you already own an MK4S, skip most of Box 1.
 
-A ready-made printer (a Bambu A1 mini combo, about $300–400) prints four colors on day one and is a great choice if
+A pre-built printer (a Bambu A1 mini combo, about $300–400) prints four colors on day one and is a great choice if
 you just want prints. LayerUp is for a kid who wants to know how every part works, because they built it and keep
 improving it. Each box's project, design lesson, build time, grown-up steps and tool bin are in `kit/boxes.yaml`.
 
@@ -79,7 +79,7 @@ improving it. Each box's project, design lesson, build time, grown-up steps and 
   instructions.
 - Wi-Fi, and a parent's phone for the camera and rover boxes.
 - A sturdy table about 55 × 55 cm to start, growing to about 90 × 60 cm by Box 11.
-- Filament after the first spools: about $15–25 a month for a busy maker. The printer takes any 1.75 mm filament.
+- Filament after the first spools: about $15–25 a month for a kid who prints a lot. The printer takes any 1.75 mm filament.
 - Time: Box 1 is a co-build. Prusa quotes about 8 hours for an adult; plan 12–16 hours over two or three weekends
   with a 10–12-year-old. After that, most boxes are a few hours.
 

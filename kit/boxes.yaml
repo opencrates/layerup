@@ -10,7 +10,7 @@ levels:
 - name: Engineer
   first: 7
   last: 9
-- name: Master Maker
+- name: Master Builder
   first: 10
   last: 12
 boxes:
@@ -137,8 +137,8 @@ boxes:
   name: Pit Crew
   level: Engineer
   upgrade: A big 0.6 mm nozzle, a maintenance kit, and a pen tool that clips to the print head.
-  project: Do a cold pull on a dirty nozzle, tighten the belts, print a big planter twice as fast, then make your
-    printer draw.
+  project: Do a cold pull on a dirty nozzle, tighten the belts, print a big planter twice as fast, then get your
+    printer drawing.
   design_lesson: Design a nozzle rack for your tool tray.
   keep: A printer you can fix yourself, and one that can draw.
   build_time: About 1½ hours
@@ -168,7 +168,7 @@ boxes:
   - Engineer plate
 - box: 10
   name: Five Colors, Part 1
-  level: Master Maker
+  level: Master Builder
   upgrade: Build the five-color unit gear by gear, mount it on top, and connect it.
   project: 'Your first two-color print from the unit: a rocket with a red nose.'
   design_lesson: Split a model into two colors.
@@ -183,7 +183,7 @@ boxes:
   - Build guide
 - box: 11
   name: Five Colors, Part 2
-  level: Master Maker
+  level: Master Builder
   upgrade: Tune the unit up to all five colors.
   project: A small five-color fidget dragon (about 6 hours) and a world map with every ocean in blue.
   design_lesson: Paint your own design in five colors.
@@ -198,17 +198,17 @@ boxes:
   - Calibration models
 - box: 12
   name: The Showcase
-  level: Master Maker
-  upgrade: The engraved Master Maker plate, bolted on when you finish. This month you use every power.
-  project: Design one product that uses at least two of your printer's powers. Make ten and give them away, then
+  level: Master Builder
+  upgrade: The engraved Master Builder plate, bolted on when you finish. This month you use every power.
+  project: Design one product that uses at least two of your printer's powers. Print ten and give them away, then
     publish it from a parent's account.
   design_lesson: Design your Showcase product from scratch.
   keep: Your first published design, and a part printed for a friend who's building too.
   build_time: A whole month
   grown_up_steps: Parent owns the publishing account
-  new_power: Makes things for other people
+  new_power: Prints things for other people
   tool_bin: Gift labels
   in_the_box:
   - Gift boxes
   - Labels
-  - Master Maker plate
+  - Master Builder plate
