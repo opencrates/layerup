@@ -19,4 +19,4 @@ Rules:
   must never be published; the tests scan the repo and site for them.
 - Validate before handing anything back: `uv run python tools/check.py`, `uv run pytest --cov=tools`, build the
   site and look at it.
-- Commits are GPG-signed and end with the Claude co-author line.
+- Commits are GPG-signed and end with `Co-Authored-By: AI`.
