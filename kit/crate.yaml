@@ -5,7 +5,9 @@ repo: opencrates/layerup
 category: 3D printing
 pitch: Build a real 3D printer, then upgrade it every month, all the way to printing in five colors.
 ages: 10+ with a grown-up
-status: idea
+site: https://opencrates.org/layerup/
+status: in-design
+status_line: 'Early idea: parts researched, not built yet'
 maintainer: brookr
 accent: '#6B4FA0'
 facts: [mostly the printer]

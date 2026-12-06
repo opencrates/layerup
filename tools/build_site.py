@@ -501,7 +501,7 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None, ben
             extra += ('<div class="extra"><h4>Already bought with an earlier box</h4><ul>'
                       + "".join(f'<li>{e(r["name"])} <span class="model">(with Mission {r["buy_with"]})</span></li>' for r in earlier) + "</ul></div>")
         prints = (f'<a href="guide/m{n:02d}-book.html">Mission book</a><a href="guide/m{n:02d}.html">Grown-up build guide</a>'
-                  if n in books else "<span>Mission book: still being written.</span>")
+                  if n in books else "<span>Mission book: still under development.</span>")
         pm = next((x for x in parts_doc["missions"] if x["mission"] == n), {})
         note = f'<p class="pitch">{e(pm["note"])}</p>' if pm.get("note") else ""
         cards.append(f"""<details class="box" id="box-{n}"><summary>
@@ -544,8 +544,8 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None, ben
     planned = "".join(f'<li><b>{KIND_NAME.get(k, k)}</b> <span class="model">{len(fs)} to do, in missions '
                       f'{", ".join(str(n) for n in sorted({f["mission"] for f in fs}))}</span></li>'
                       for k, fs in by_kind.items())
-    books_txt = (f"Mission {', '.join(str(n) for n in sorted(books))} has a draft mission book to print; the others are still being written."
-                 if books else "The mission books are still being written.")
+    books_txt = (f"Mission {', '.join(str(n) for n in sorted(books))} has a draft mission book to print; the others are still under development."
+                 if books else "The mission books are still under development.")
     tpl = (ROOT / "site/templates/crate.html").read_text()
     for k, v in {"STATUS": e(status_line(missions, bench)), "YEAR": crates, "TILES": tiles, "BOXES": "".join(cards), "DISCLAIMER": disclaimer_html(),
                  "SAVE": save_html, "TESTS": tests or "<li>None right now.</li>", "PLANNED": planned or "<li>None right now.</li>",
