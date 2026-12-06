@@ -56,6 +56,7 @@ p{margin:0}
 .plan .amt{font:700 40px "Chakra Petch",sans-serif;color:var(--accent)}.plan .amt small{font-size:16px;color:var(--muted)}
 .plan ul{margin:0;padding-left:20px;display:grid;gap:6px}
 footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
+footer p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -105,7 +106,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
 </section>
 
 <footer>
-  <div class="wrap">LayerUp is an <a href="https://opencrates.org/">Open Crate</a>: open-source build crates for kids. Source and kit on <a href="https://github.com/opencrates/layerup">GitHub</a> (kit content CC BY-SA 4.0, code MIT). Prusa, Original Prusa, MK4S and PrusaLink belong to Prusa Research; LayerUp isn't affiliated with them.</div>
+  <div class="wrap">LayerUp is an <a href="https://opencrates.org/">Open Crate</a>: open-source build crates for kids. Source and kit on <a href="https://github.com/opencrates/layerup">GitHub</a> (kit content CC BY-SA 4.0, code MIT). Prusa, Original Prusa, MK4S and PrusaLink belong to Prusa Research; LayerUp isn't affiliated with them.<p><a href="https://opencrates.org/updates/">Get updates, or tell us what you'd build</a></p></div>
 </footer>
 <script>/* a jump to a mission (the list above the cards, or a link to #mission-3) opens its card */
 (function(){function open(){var m=/^#mission-\d+$/.test(location.hash)&&document.querySelector(location.hash);var d=m&&m.querySelector("details");if(d)d.open=true}addEventListener("hashchange",open);document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#mission-"]');if(a)setTimeout(open)});open()})()</script>
