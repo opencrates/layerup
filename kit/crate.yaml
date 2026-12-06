@@ -1,0 +1,22 @@
+spec: 1
+name: LayerUp
+slug: layerup
+repo: opencrates/layerup
+category: 3D printing
+pitch: Build a real 3D printer, then upgrade it every month, all the way to printing in five colors.
+ages: 10+ with a grown-up
+status: idea
+maintainer: brookr
+accent: '#6B4FA0'
+facts: [mostly the printer]
+data: Nothing leaves the home.
+unit: {name: Mission}
+licenses: {code: MIT, content: CC-BY-SA-4.0}
+rules:
+  unit_fields: [color]
+  page_fields: [tile, pitch, project, design_lesson, keep, label, grown_up_steps, tool_bin, box_items]
+  feature_kinds: [firmware, design, print-list, lesson, doc]
+  feature_paths: always
+  test_needs_bench: true
+  markup_chars: '<>"`'
+  no_markup: [name, rank, page, guide]

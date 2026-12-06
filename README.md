@@ -101,7 +101,7 @@ Every fact lives in exactly one place. Everything else is generated from it and 
 | Checks a real build has to pass | `kit/bench.yaml` | guide badges, the crate guide's help list |
 | Why the MK4S, safety sources, risks | `docs/research.md` | (read it) |
 
-`tools/check.py` fails if any of these drift apart:
+`tools/check.py` runs the shared Open Crate check; its rules live in the [Open Crate format](https://github.com/opencrates/format) (its SPEC.md), and `kit/crate.yaml` sets this crate's own options. It fails if any of these drift apart:
 
 - two parts share an id, an id doesn't start with its mission number, or a part is bought with a later box;
 - a part has no price, an unknown store or price status, or a price marked `ok` with no quoted date;

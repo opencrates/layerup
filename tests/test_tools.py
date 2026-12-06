@@ -113,7 +113,7 @@ def test_stale_quote_is_a_warning(kit):
 
 def test_unknown_price_status(kit):
     edit_yaml(parts(kit), lambda d: d["missions"][0]["rows"][0].update(price_status="confirmed"))
-    assert_error(kit, r"price_status should be one of")
+    assert_error(kit, r"price_status should be ok, test or est")
 
 
 def test_a_part_from_an_unknown_store_is_an_error(kit):
@@ -128,7 +128,7 @@ def test_a_store_needs_its_delivery_days(kit):
 
 def test_a_part_bought_with_a_later_box_is_an_error(kit):
     edit_yaml(parts(kit), lambda d: d["missions"][1]["rows"][1].update(buy_with=5))
-    assert_error(kit, r"bought with box 5; that has to be an earlier box")
+    assert_error(kit, r"bought with mission 5; that has to be an earlier mission")
 
 
 def test_a_part_whose_fit_is_being_tested_names_its_bench_test(kit):
@@ -141,7 +141,7 @@ def test_a_part_whose_fit_is_being_tested_names_its_bench_test(kit):
 
 def test_a_part_naming_an_unknown_bench_test(kit):
     edit_yaml(parts(kit), lambda d: d["missions"][2]["rows"][0].update(bench=["ghost"]))
-    assert_error(kit, r"names bench test ghost, which kit/bench.yaml doesn't have")
+    assert_error(kit, r"names bench test ghost, which neither bench/")
 
 
 def test_parts_list_and_mission_file_agree_on_the_name(kit):
@@ -161,7 +161,7 @@ def test_parts_row_unknown_feature(kit):
 
 def test_a_part_with_no_kind_counts_nowhere_so_it_is_an_error(kit):
     edit_yaml(parts(kit), lambda d: d["missions"][3]["rows"][0].pop("kind"))
-    assert_error(kit, r"m04-enclosure kind should be one of part, optional, shipping")
+    assert_error(kit, r"m04-enclosure kind should be part, optional or shipping")
 
 
 @pytest.mark.parametrize("field", ["name", "model"])
@@ -183,7 +183,7 @@ def test_store_url_must_be_https(kit):
 
 def test_guide_manual_must_be_https(kit):
     edit_yaml(m01(kit), lambda d: d["guide"].update(manual="javascript:alert(1)"))
-    assert_error(kit, r"guide manual should be an https:// link")
+    assert_error(kit, r"guide.manual should be an https:// link")
 
 
 def test_a_bad_quote_date_is_an_error_not_a_crash(kit):
@@ -225,7 +225,7 @@ def test_unknown_feature_status(kit):
 
 def test_unknown_feature_kind(kit):
     edit_yaml(features(kit), lambda d: d["features"][0].update(kind="app"))
-    assert_error(kit, r"kind should be one of")
+    assert_error(kit, r"kind should be firmware, design, print-list, lesson or doc")
 
 
 def test_feature_needs_a_path(kit):
@@ -339,7 +339,7 @@ def test_step_lists_must_be_lists(kit):
 
 def test_step_who_must_be_known(kit):
     edit_yaml(m01(kit), lambda d: steps(d)[0].update(who="robot"))
-    assert_error(kit, r"who should be one of")
+    assert_error(kit, r"who should be kid, grown-up, grown-up helps or together")
 
 
 def test_step_uses_unknown_part(kit):
@@ -373,7 +373,7 @@ def test_step_mentions_a_later_feature(kit):
 
 def test_step_names_unknown_bench_test(kit):
     edit_yaml(m01(kit), lambda d: steps(d)[0].update(bench=["ghost"]))
-    assert_error(kit, r"names bench test ghost, which kit/bench.yaml doesn't have")
+    assert_error(kit, r"names bench test ghost, which neither bench/")
 
 
 def test_draft_guide_on_unproven_things_is_a_warning(kit):
@@ -401,7 +401,7 @@ def test_duplicate_bench_test(kit):
 
 def test_bench_status_must_be_known(kit):
     edit_yaml(bench(kit), lambda d: d["tests"][0].update(status="maybe"))
-    assert_error(kit, r"status should be one of open, passed, failed")
+    assert_error(kit, r"status should be open, passed or failed")
 
 
 def test_passed_bench_test_needs_a_result(kit):

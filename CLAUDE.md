@@ -1,6 +1,6 @@
 # Working on this crate
 
-Read README.md first: it explains the single-source layout and what `tools/check.py` enforces. LayerUp mirrors
+Read README.md first: it explains the single-source layout and what `tools/check.py` enforces (the rules live in the Open Crate format, SPEC.md: https://github.com/opencrates/format). LayerUp mirrors
 [Skywave](https://github.com/opencrates/skywave)'s structure; its tools and tests are adapted copies of Skywave's,
 with the same names, so the Open Crate format can be drawn from both.
 
