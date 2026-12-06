@@ -13,7 +13,8 @@
    PICTURE: one printer that grows a new power every month, in four ranks.
    COLOUR and TYPE: LayerUp purple, one color per rank, Chakra Petch titles, Nunito text (the Open Crates type). */
 :root{color-scheme:light;--bg:#F7F5FB;--card:#fff;--ink:#1E1630;--muted:#5A5070;--line:#DDD6EA;--accent:#6B4FA0;--soft:#EFEAF7;--night:#1A1129;--glow:#C9B3F5;--warn:#8A5A0B}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151020;--card:#1F1830;--ink:#EEE9F7;--muted:#B3A8C9;--line:#352B4A;--soft:#2A2140;--accent:#B9A1EC;--night:#100A1A;--warn:#F2B84B}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151020;--card:#1F1830;--ink:#EEE9F7;--muted:#B3A8C9;--line:#352B4A;--soft:#2A2140;--accent:#B9A1EC;--night:#100A1A;--warn:#F2B84B}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151020;--card:#1F1830;--ink:#EEE9F7;--muted:#B3A8C9;--line:#352B4A;--soft:#2A2140;--accent:#B9A1EC;--night:#100A1A;--warn:#F2B84B}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--accent)}
@@ -33,7 +34,7 @@ p{margin:0}
 .ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;list-style:none;padding:0;margin:0 0 24px}
 .ranks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid}
 .ranks b{font-family:"Chakra Petch",sans-serif;font-size:19px}.ranks span{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
 .mission{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:16px 18px;display:grid;gap:10px;align-content:start}
 .mission header{display:flex;gap:12px;align-items:center}
 .mission .n{width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 20px "Chakra Petch",sans-serif;flex:none}
@@ -41,7 +42,15 @@ p{margin:0}
 .mission .unproven{font-size:14px;color:var(--warn)}
 .mission .power{background:var(--soft);border-radius:10px;padding:8px 12px}
 .mission dl{margin:0;display:grid;gap:4px;font-size:15px}.mission dt{font-weight:800}.mission dd{margin:0 0 4px;color:var(--muted)}
-.mission summary{cursor:pointer;font-weight:800;min-height:28px}.mission ul{margin:6px 0;padding-left:20px}.meta{font-size:14px;color:var(--muted)}
+.mission{scroll-margin-top:16px}.mission:target{outline:3px solid var(--accent);outline-offset:2px}
+.more{border-top:1px dashed var(--line);padding-top:6px}.more>*+*{margin-top:8px}.inbox{font-size:15px}
+.more>summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--accent);min-height:32px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:"+";font:700 20px "JetBrains Mono",monospace}.more[open]>summary::after{content:"–"}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 24px;padding:0}
+@media (max-width:860px){.jump{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:460px){.jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jump a{display:flex;gap:8px;align-items:center;height:100%;padding:8px 10px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;line-height:1.2}
+.jump a:hover{border-color:var(--accent);border-left-color:var(--c)}.jump b{font:700 13px "JetBrains Mono",monospace;color:var(--muted)}.mission ul{margin:6px 0;padding-left:20px}.meta{font-size:14px;color:var(--muted)}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
 .plan .amt{font:700 40px "Chakra Petch",sans-serif;color:var(--accent)}.plan .amt small{font-size:16px;color:var(--muted)}
@@ -53,7 +62,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
 
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">LayerUp · an Open Crate · ages 10+ with a grown-up</p>
+    <div class="topline"><p class="kicker">LayerUp · an Open Crate · ages 10+ with a grown-up</p><!--THEME--></div>
     <h1>Build a real 3D printer. Then upgrade it every month.</h1>
     <p class="lede">In the first box you build a real printer from a kit, the same Original Prusa MK4S grown-ups use. Every box after that gives it a new power: color swaps, a camera, a quiet enclosure, a brain that lights up when a print is done, and finally up to five colors. Along the way you design and print things you keep.</p>
     <p class="status"><b>Where it stands:</b> <!--STATUS--> Want to help design it? See <a href="https://github.com/opencrates/layerup">LayerUp on GitHub</a>.</p>
@@ -74,8 +83,9 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
 
 <section class="band" id="missions">
   <div class="wrap">
-    <div class="head"><h2>Twelve missions, four ranks</h2><p class="lede">Finish a rank and you earn an engraved plate that bolts onto your printer's frame.</p></div>
+    <div class="head"><h2>Twelve missions, four ranks</h2><p class="lede">Finish a rank and you earn an engraved plate that bolts onto your printer's frame. Jump to any mission, then open its card for the project, the design lesson and what's in the box.</p></div>
     <ul class="ranks"><!--RANKS--></ul>
+    <ol class="jump" aria-label="Jump to a mission"><!--JUMP--></ol>
     <div class="grid">
 <!--MISSIONS-->
     </div>
@@ -97,5 +107,7 @@ footer{padding:28px 0 48px;color:var(--muted);font-size:14px}
 <footer>
   <div class="wrap">LayerUp is an <a href="https://opencrates.org/">Open Crate</a>: open-source build crates for kids. Source and kit on <a href="https://github.com/opencrates/layerup">GitHub</a> (kit content CC BY-SA 4.0, code MIT). Prusa, Original Prusa, MK4S and PrusaLink belong to Prusa Research; LayerUp isn't affiliated with them.</div>
 </footer>
+<script>/* a jump to a mission (the list above the cards, or a link to #mission-3) opens its card */
+(function(){function open(){var m=/^#mission-\d+$/.test(location.hash)&&document.querySelector(location.hash);var d=m&&m.querySelector("details");if(d)d.open=true}addEventListener("hashchange",open);document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#mission-"]');if(a)setTimeout(open)});open()})()</script>
 </body>
 </html>

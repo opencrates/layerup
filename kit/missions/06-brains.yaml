@@ -2,6 +2,10 @@ mission: 6
 name: Brains
 rank: Designer
 color: '#2E7D4F'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 35
+  timed: false                        # true once a family has timed it
+  what: Place 1 order, print and fold the mission book, pack the box.
 page:
   tile: Tells you when it's done, how much filament is left, and how the air is
   pitch: 'A tiny computer that talks to your printer: a light tower, a spool scale, and an air readout.'

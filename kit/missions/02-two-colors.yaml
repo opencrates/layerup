@@ -2,6 +2,10 @@ mission: 2
 name: Two Colors
 rank: Builder
 color: '#6B4FA0'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 45
+  timed: false                        # true once a family has timed it
+  what: Place 1 order, print and fold the mission book, approve the Tinkercad account, pack the box.
 page:
   tile: Swaps colors layer by layer and designs parts that fit
   pitch: A starry print sheet, plus color swaps layer by layer.

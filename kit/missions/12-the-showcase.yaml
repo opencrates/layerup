@@ -2,6 +2,10 @@ mission: 12
 name: The Showcase
 rank: Master Builder
 color: '#7A2A55'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 50
+  timed: false                        # true once a family has timed it
+  what: Place 1 order, print and fold the mission book, set up the account the showcase publishes from, pack the box.
 page:
   tile: Prints things for other people
   pitch: The engraved Master Builder plate, bolted on when you finish. This month you use every power.

@@ -2,6 +2,10 @@ mission: 10
 name: Five Colors, Part 1
 rank: Master Builder
 color: '#7A2A55'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 50
+  timed: false                        # true once a family has timed it
+  what: Place 2 orders, print and fold the mission book, clear room beside the printer for the five-color unit, pack the box.
 page:
   tile: Prints in two colors from the unit
   pitch: Build the five-color unit gear by gear, mount it on top, and connect it.

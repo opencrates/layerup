@@ -2,6 +2,10 @@ mission: 11
 name: Five Colors, Part 2
 rank: Master Builder
 color: '#7A2A55'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 35
+  timed: false                        # true once a family has timed it
+  what: Place 1 order, print and fold the mission book, pack the box.
 page:
   tile: Prints in up to five colors
   pitch: Tune the unit up to all five colors.

@@ -2,6 +2,10 @@ mission: 9
 name: Wild Materials
 rank: Engineer
 color: '#9A4A0E'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 40
+  timed: false                        # true once a family has timed it
+  what: Place 2 orders, print and fold the mission book, pack the box.
 page:
   tile: Prints glow, wood, and silk
   pitch: A hardened steel nozzle for glowing and wood-filled plastics.

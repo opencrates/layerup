@@ -2,6 +2,10 @@ mission: 4
 name: Stealth Mode
 rank: Designer
 color: '#2E7D4F'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 50
+  timed: false                        # true once a family has timed it
+  what: Place 2 orders, print and fold the mission book, clear room around the printer for the enclosure, pack the box.
 page:
   tile: Prints quieter, with filtered air
   pitch: 'Build Prusa''s own enclosure for your printer: clear walls, a door, and, we expect, room on

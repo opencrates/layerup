@@ -2,6 +2,10 @@ mission: 1
 name: Build It
 rank: Builder
 color: '#6B4FA0'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 70
+  timed: false                        # true once a family has timed it
+  what: Place 2 orders, print and fold the mission book, clear and air out the build table, open Prusa's manual, install PrusaSlicer, pack the box.
 page:
   tile: Prints things up to 25 × 21 × 22 cm, about the size of a shoebox
   pitch: Build the whole printer from the frame up, in chapters with a checkpoint each.

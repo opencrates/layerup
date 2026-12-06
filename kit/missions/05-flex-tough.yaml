@@ -2,6 +2,10 @@ mission: 5
 name: Flex & Tough
 rank: Designer
 color: '#2E7D4F'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 45
+  timed: false                        # true once a family has timed it
+  what: Place 3 orders, print and fold the mission book, pack the box.
 page:
   tile: Prints bendy and outdoor-tough parts
   pitch: A satin print sheet and a filament dryer for bendy and tough plastics.

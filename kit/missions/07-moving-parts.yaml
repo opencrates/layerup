@@ -2,6 +2,10 @@ mission: 7
 name: Moving Parts
 rank: Engineer
 color: '#9A4A0E'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 40
+  timed: false                        # true once a family has timed it
+  what: Place 1 order, print and fold the mission book, install the app on your phone, pack the box.
 page:
   tile: Prints things that move
   pitch: 'A hardware library and a second brain: bearings, magnets, springs, screws, and motors.'

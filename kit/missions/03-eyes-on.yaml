@@ -2,6 +2,10 @@ mission: 3
 name: Eyes On
 rank: Builder
 color: '#6B4FA0'
+prep:                                 # the grown-up's hands-on time to get this box ready; nobody has timed it yet
+  minutes: 55
+  timed: false                        # true once a family has timed it
+  what: Place 2 orders, print and fold the mission book, set up the camera account, pack the box.
 page:
   tile: Shows you how a print is going
   pitch: A camera and light bar on mounts your printer prints for itself.
