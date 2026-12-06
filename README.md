@@ -76,7 +76,8 @@ improving it.
 ## Accounts and privacy
 
 Tinkercad needs a parent's approval under 13. The camera and printer accounts belong to the parent, and the camera
-points only at the printer. Sharing designs online is optional and parent-approved.
+points only at the printer. Nothing leaves the home unless a grown-up approves it: Mission 3's camera snapshots and
+Mission 12's published design go through the parent's account. Sharing designs online is optional.
 
 ## What's not done
 

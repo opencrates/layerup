@@ -9,7 +9,7 @@ status: idea
 maintainer: brookr
 accent: '#6B4FA0'
 facts: [mostly the printer]
-data: Nothing leaves the home.
+data: Nothing leaves the home unless a grown-up approves it. The camera and publishing steps (Missions 3 and 12) go through a parent's account.
 unit: {name: Mission}
 licenses: {code: MIT, content: CC-BY-SA-4.0}
 rules:
