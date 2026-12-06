@@ -166,15 +166,15 @@ requires-dist = [{ name = "pyyaml", specifier = ">=6.0.4" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "opencrate", git = "https://github.com/opencrates/format?rev=v1.0.1" },
+    { name = "opencrate", git = "https://github.com/opencrates/format?rev=v1.1.0" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
 ]
 
 [[package]]
 name = "opencrate"
-version = "1.0.1"
-source = { git = "https://github.com/opencrates/format?rev=v1.0.1#e36f241c31f62e52b74d441bcebd44b63d86cb7e" }
+version = "1.1.0"
+source = { git = "https://github.com/opencrates/format?rev=v1.1.0#45e95f09f5b173e587df8c96deef88ebe1180d69" }
 dependencies = [
     { name = "pyyaml" },
 ]

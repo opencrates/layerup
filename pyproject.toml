@@ -9,7 +9,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "opencrate @ git+https://github.com/opencrates/format@v1.0.1",
+    "opencrate @ git+https://github.com/opencrates/format@v1.1.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
 ]

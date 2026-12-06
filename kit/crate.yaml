@@ -13,7 +13,7 @@ data: Nothing leaves the home.
 unit: {name: Mission}
 licenses: {code: MIT, content: CC-BY-SA-4.0}
 rules:
-  unit_fields: [color]
+  unit_fields: [color, rank]
   page_fields: [tile, pitch, project, design_lesson, keep, label, grown_up_steps, tool_bin, box_items]
   feature_kinds: [firmware, design, print-list, lesson, doc]
   feature_paths: always
