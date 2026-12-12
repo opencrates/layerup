@@ -1,0 +1,54 @@
+{
+  "$comment": "LayerUp's colors on the Open Crates design system (DESIGN.md in opencrates/format). Check: uv run opencrate design check",
+  "name": "LayerUp",
+  "slug": "layerup",
+  "prefix": "lu",
+  "about": "Filament purple and lilac on the Open Crates foundation, with warm spool brown for the year strip. Chakra Petch titles, Nunito text and JetBrains Mono labels, like every Open Crate.",
+  "palette": {
+    "violet-50": "#F7F5FB",
+    "violet-100": "#EFEAF7",
+    "violet-200": "#DDD6EA",
+    "violet-600": "#5A5070",
+    "violet-700": "#6B4FA0",
+    "violet-800": "#4E3880",
+    "violet-950": "#1E1630",
+    "lilac-300": "#C9B3F5",
+    "lilac-400": "#B9A1EC",
+    "lilac-100": "#E4D8FB",
+    "dusk-950": "#100A1A",
+    "dusk-900": "#151020",
+    "dusk-850": "#1A1129",
+    "dusk-800": "#1F1830",
+    "dusk-750": "#2A1D40",
+    "dusk-700": "#2A2140",
+    "dusk-600": "#352B4A",
+    "haze-100": "#EEE9F7",
+    "haze-300": "#B3A8C9",
+    "spool-300": "#C98A4B",
+    "spool-700": "#8A4A12"
+  },
+  "modes": {
+    "light": {
+      "bg": "{violet-50}", "surface": "{white}", "sunken": "{violet-100}", "line": "{violet-200}",
+      "ink": "{violet-950}", "ink-muted": "{violet-600}",
+      "accent": "{violet-700}", "accent-ink": "{violet-700}", "accent-deep": "{violet-800}", "on-accent": "{white}", "on-accent-ink": "{white}",
+      "action": "{violet-950}", "on-action": "{white}", "focus": "{violet-700}",
+      "night": "{dusk-850}", "night-raised": "{dusk-750}", "night-line": "#46336A", "night-alt": "#2E2414", "night-alt-line": "#5C4426",
+      "on-night": "{haze-100}", "on-night-muted": "#CFC3E3", "glow": "{lilac-300}", "on-glow": "{dusk-850}",
+      "bar": "{spool-300}", "bar-deep": "{spool-700}", "bar-edge": "#E0B07A",
+      "bar-hot": "{lilac-300}", "bar-hot-deep": "{violet-700}", "bar-hot-edge": "{lilac-100}",
+      "selection": "{lilac-100}"
+    },
+    "dark": {
+      "bg": "{dusk-900}", "surface": "{dusk-800}", "sunken": "{dusk-700}", "line": "{dusk-600}",
+      "ink": "{haze-100}", "ink-muted": "{haze-300}",
+      "accent": "{lilac-400}", "accent-ink": "{lilac-400}", "accent-deep": "#7D63B8", "on-accent": "{dusk-850}", "on-accent-ink": "{dusk-850}",
+      "action": "{haze-100}", "on-action": "{dusk-900}", "focus": "{lilac-400}",
+      "night": "{dusk-950}", "night-raised": "{dusk-750}", "night-line": "#46336A", "night-alt": "#2E2414", "night-alt-line": "#5C4426",
+      "on-night": "{haze-100}", "on-night-muted": "#CFC3E3", "glow": "{lilac-300}", "on-glow": "{dusk-850}",
+      "bar": "{spool-300}", "bar-deep": "{spool-700}", "bar-edge": "#E0B07A",
+      "bar-hot": "{lilac-300}", "bar-hot-deep": "{violet-700}", "bar-hot-edge": "{lilac-100}",
+      "selection": "#4E3880"
+    }
+  }
+}

@@ -25,7 +25,8 @@ from opencrate.review import review_source as _review_source
 from opencrate.review import with_review_loader as _with_review_loader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from theme import with_theme  # noqa: E402  (light/dark on every page; see tools/theme.py)
+from theme import THEME, with_theme  # noqa: E402  (the design system on every page; see tools/theme.py)
+from opencrate import design  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT, DIST = ROOT / "kit", ROOT / "site" / "dist"
@@ -74,7 +75,7 @@ def load_ranks() -> list[dict]:
 
 LOCAL = {"print"}                                     # nothing to order ahead
 GENERIC = {"online", "print", "printables"}           # buy anywhere, or print it
-STATUS_TAG = {"test": '<span class="st test">fit being tested</span>', "est": '<span class="st est">estimate</span>'}
+STATUS_TAG = {"test": '<span class="oc-tag oc-tag--warn">fit being tested</span>', "est": '<span class="oc-tag">estimate</span>'}
 
 
 def first_sentence(text: str) -> str:
@@ -174,11 +175,11 @@ def mission_card(m, bench: dict | None = None) -> str:
     items = "".join(f"<li>{e(x)}</li>" for x in p["box_items"])
     open_ = [b["title"] for b in bench.values() if b.get("mission") == m["mission"] and b.get("status") != "passed"]
     hedge = f'<p class="unproven"><b>Still to prove on a real build:</b> {e("; ".join(open_))}</p>' if open_ else ""
-    return f"""<article class="mission" id="mission-{m['mission']}" style="--c:{e(m['color'])}">
+    return f"""<article class="mission oc-card oc-card--top" id="mission-{m['mission']}" style="--c:{e(m['color'])}">
 <header><span class="n">{m['mission']}</span><div><span class="rank">{e(m['rank'])}</span><h3>{e(m['name'])}</h3></div></header>
 <p class="power"><b>New power:</b> {e(p['tile'])}</p>
 <p>{e(p['pitch'])}</p>
-{hedge}<details class="more"><summary>Project, lesson and the box</summary>
+{hedge}<details class="more oc-more"><summary>Project, lesson and the box</summary>
 <dl><dt>Project</dt><dd>{e(p['project'])}</dd><dt>Design lesson</dt><dd>{e(p['design_lesson'])}</dd><dt>You keep</dt><dd>{e(p['keep'])}</dd></dl>
 <p class="inbox"><b>In the box</b></p><ul>{items}</ul><p class="meta">Build time: {e(p['label'])} · Grown-up: {e(p['grown_up_steps'])} · Tool bin: {e(p['tool_bin'])}</p>
 <p class="meta">Your grown-up's prep for this box: {e(prep_time(m))}.</p></details>
@@ -212,40 +213,16 @@ def kid_page(missions, parts_doc=None, bench: dict | None = None) -> str:
 
 # ---------- the build guide ----------
 
-CSS = """
-:root{color-scheme:light;--bg:#F7F5FB;--card:#fff;--ink:#1E1630;--muted:#5A5070;--line:#DDD6EA;--accent:#6B4FA0;--accent-bg:#6B4FA0;--ok:#17754A;--warn:#8A5A0B;--soft:#EFEAF7}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#151020;--card:#1F1830;--ink:#EEE9F7;--muted:#B3A8C9;--line:#352B4A;--soft:#2A2140;--accent:#B9A1EC;--ok:#4FD39A;--warn:#F2B84B}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#151020;--card:#1F1830;--ink:#EEE9F7;--muted:#B3A8C9;--line:#352B4A;--soft:#2A2140;--accent:#B9A1EC;--ok:#4FD39A;--warn:#F2B84B}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}
-h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.15;margin:0}h1{font-size:40px}h2{font-size:28px;margin-top:40px}h3{font-size:21px}
-.eyebrow{font:700 13px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.lede{color:var(--muted);font-size:19px}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
-.missions{display:grid;gap:10px;padding:0;list-style:none}.missions li{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-.badge{display:inline-block;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.04em;border-radius:999px;padding:5px 9px;border:1px solid currentColor;white-space:nowrap}
-.b-ok{color:var(--ok)}.b-warn{color:var(--warn)}.b-muted{color:var(--muted)}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 12px "JetBrains Mono",monospace;color:var(--muted);text-transform:uppercase}
-td.num{text-align:right;white-space:nowrap}.step{display:grid;grid-template-columns:48px 1fr;gap:14px}
-.num-circle{width:40px;height:40px;border-radius:50%;background:var(--accent-bg);color:#fff;display:grid;place-items:center;font:700 18px "Chakra Petch",sans-serif}
-.meta{color:var(--muted);font-size:14px;margin:2px 0 8px}.check{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.badges .badge{white-space:normal;line-height:1.35;text-align:left;border-radius:10px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:14px}
-.feedback{font-size:14px}.photo{border:2px dashed var(--line);border-radius:10px;padding:18px;color:var(--muted);text-align:center;font-size:14px;margin:10px 0}
-footer{margin-top:48px;color:var(--muted);font-size:14px}
-@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--muted:#333;--line:#999;--soft:#eee;--accent:#000}.feedback,.nav,.photo,.noprint,.badges{display:none!important}.card{break-inside:avoid;border-color:#999}body{background:#fff;color:#000;font-size:11pt}.wrap{max-width:none;padding:0}a{color:#000;text-decoration:none}h2{break-after:avoid}}
-"""
 
 FOOTER = (f'<footer>{CRATE} is an <a href="https://opencrates.org/">Open Crate</a>. Kit content CC BY-SA 4.0, code MIT, on '
           f'<a href="https://github.com/{REPO}">GitHub</a>. {CRATE} isn\'t affiliated with Prusa Research.</footer>')
 
 
 def page(title: str, body: str, depth: int = 1) -> str:
+    """A build-guide page: the shared build-guide pattern from the design system (tools/theme.py)."""
     up = "../" * depth
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<style>{CSS}</style></head><body><div class="wrap"><p class="nav"><span><a href="{up}">{CRATE}</a> · <a href="{up}crate.html">Crate guide</a> · <a href="{up}guide/">Build guide</a></span><!--THEME--></p>{body}{FOOTER}</div></body></html>"""
+<title>{e(title)}</title><!--oc:pattern:build-guide--></head><body class="ocp-build"><div class="wrap"><p class="nav"><span><a href="{up}">{CRATE}</a> · <a href="{up}crate.html">Crate guide</a> · <a href="{up}guide/">Build guide</a></span><!--THEME--></p>{body}{FOOTER}</div></body></html>"""
 
 
 def issue_link(step_id: str, title: str, version: str, worked: bool) -> str:
@@ -255,7 +232,7 @@ def issue_link(step_id: str, title: str, version: str, worked: bool) -> str:
     return f"https://github.com/{REPO}/issues/new?{urlencode(q)}"
 
 
-GUIDE_BADGE = {"ready": '<span class="badge b-ok">Family-tested</span>', "draft": '<span class="badge b-warn">Draft: help us test it</span>'}
+GUIDE_BADGE = {"ready": '<span class="oc-tag oc-tag--ok">Family-tested</span>', "draft": '<span class="oc-tag oc-tag--warn">Draft: help us test it</span>'}
 
 
 def guide_index(missions, version) -> str:
@@ -263,11 +240,11 @@ def guide_index(missions, version) -> str:
     for m in missions:
         g = m.get("guide", {})
         st = g.get("status", "not-written")
-        badge = GUIDE_BADGE.get(st, '<span class="badge b-muted">Coming</span>')
+        badge = GUIDE_BADGE.get(st, '<span class="oc-tag">Coming</span>')
         name = f'<a href="m{m["mission"]:02d}.html">Mission {m["mission"]}: {e(m["name"])}</a>' if g.get("steps") else f'Mission {m["mission"]}: {e(m["name"])}'
         rows.append(f"<li><span>{name}<br><span class='meta'>Grown-up prep {e(prep_time(m))}</span></span>{badge}</li>")
-    body = f"""<div class="top"><div><span class="eyebrow">{CRATE} build guide · kit {e(version)}</span><h1>Build it with your kid</h1></div></div>
-<p class="lede">Every step, every part and where to buy it. Nobody has built {CRATE} yet, so every guide here is a draft or still coming. If you try a step, the buttons under it tell us whether it worked, and that's how a step earns its Family-tested badge.</p>
+    body = f"""<div class="top"><div><span class="oc-eyebrow">{CRATE} build guide · kit {e(version)}</span><h1>Build it with your kid</h1></div></div>
+<p class="oc-lede">Every step, every part and where to buy it. Nobody has built {CRATE} yet, so every guide here is a draft or still coming. If you try a step, the buttons under it tell us whether it worked, and that's how a step earns its Family-tested badge.</p>
 <ul class="missions">{''.join(rows)}</ul>
 <p class="meta">Built from the kit's source files, so the parts lists here always match the guide steps.</p>"""
     return page(f"{CRATE} build guide", body)
@@ -276,9 +253,9 @@ def guide_index(missions, version) -> str:
 def part_row(r: dict) -> str:
     price = f"${r['price']:.2f}" if r["price"] else "free"
     if r.get("price_status") == "test":
-        price += '<br><span class="badge b-warn">fit being tested</span>'
+        price += '<br><span class="oc-tag oc-tag--warn">fit being tested</span>'
     elif r.get("price_status") == "est":
-        price += '<br><span class="badge b-muted">estimate</span>'
+        price += '<br><span class="oc-tag">estimate</span>'
     buy = f'<a href="{e(r["link"])}">Buy</a>' if r.get("link") else ""
     return (f"<tr><td><b>{e(r['name'])}</b><br><span class='meta'>{e(r['model'])}</span></td>"
             f"<td>{e(r['job'])}</td><td class='num'>{price}</td><td>{buy}</td></tr>")
@@ -295,18 +272,18 @@ def mission_page(m, parts, features, version, bench=None) -> str:
     g = m["guide"]
     steps = []
     for i, st in enumerate(g["steps"], 1):
-        chips = "".join(f'<span class="chip">{e(by_id[p]["name"])}</span>' for p in st.get("parts", []) if p in by_id)
+        chips = "".join(f'<span class="oc-chip">{e(by_id[p]["name"])}</span>' for p in st.get("parts", []) if p in by_id)
         badges = []
         for b in st.get("bench", []):
             t = bench.get(b, {})
             ok = t.get("status") == "passed"
-            badges.append(f'<span class="badge {"b-ok" if ok else "b-warn"}">{"Bench-tested" if ok else "Bench test to run"}: {e(t.get("title", b))}</span>')
+            badges.append(f'<span class="oc-tag {"oc-tag--ok" if ok else "oc-tag--warn"}">{"Bench-tested" if ok else "Bench test to run"}: {e(t.get("title", b))}</span>')
         if st.get("verify"):
-            badges.append(f'<span class="badge b-warn">To verify: {e(st["verify"])}</span>')
+            badges.append(f'<span class="oc-tag oc-tag--warn">To verify: {e(st["verify"])}</span>')
         coming = [features[f]["title"] for f in st.get("features", []) if features.get(f, {}).get("status") == "planned"]
         if coming:
-            badges.append(f'<span class="badge b-warn">Still to design: {e("; ".join(coming))}</span>')
-        steps.append(f"""<div class="card step" id="{e(st['id'])}"><div class="num-circle">{i}</div><div>
+            badges.append(f'<span class="oc-tag oc-tag--warn">Still to design: {e("; ".join(coming))}</span>')
+        steps.append(f"""<div class="oc-card step" id="{e(st['id'])}"><div class="num-circle">{i}</div><div>
 <h3>{e(st['title'])}</h3><div class="meta">{e(WHO.get(st['who'], st['who']))} · about {st['minutes']} min · step {e(st['id'])}</div>
 {f'<div class="chips">{chips}</div>' if chips else ''}<p>{e(st['text'])}</p>
 <div class="photo">Photo from the test build goes here</div>
@@ -316,13 +293,13 @@ def mission_page(m, parts, features, version, bench=None) -> str:
 </div></div>""")
     mins = sum(s["minutes"] for s in g["steps"])
     manual = f' Prusa\'s own <a href="{e(g["manual"])}">assembly manual</a> has the detailed steps; this guide says who does what and when to stop.' if g.get("manual") else ""
-    body = f"""<div class="top"><div><span class="eyebrow">Mission {n} · {e(m['rank'])} · kit {e(version)}</span><h1>{e(m['name'])}</h1></div>
+    body = f"""<div class="top"><div><span class="oc-eyebrow">Mission {n} · {e(m['rank'])} · kit {e(version)}</span><h1>{e(m['name'])}</h1></div>
 {GUIDE_BADGE.get(g['status'], '')}</div>
-<p class="lede">{e(m['page']['pitch'])}{manual}</p>
-<p class="noprint"><a href="m{n:02d}-book.html">Print the kid's mission book</a> (build steps and a print log, folded into a booklet) · <button type="button" onclick="print()">Print this guide</button></p>
-<h2>What to buy</h2><div class="card"><div class="scroll"><table><thead><tr><th>Part</th><th>What it does</th><th>Price</th><th></th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="oc-lede">{e(m['page']['pitch'])}{manual}</p>
+<p class="noprint"><a href="m{n:02d}-book.html">Print the kid's mission book</a> (build steps and a print log, folded into a booklet) · <button class="oc-btn oc-btn--sm oc-btn--secondary" type="button" onclick="print()">Print this guide</button></p>
+<h2>What to buy</h2><div class="oc-card"><div class="scroll"><table><thead><tr><th>Part</th><th>What it does</th><th>Price</th><th></th></tr></thead><tbody>{trs}</tbody></table></div>
 <p class="meta">About ${total:,.0f} in parts before shipping. Prices are US retail at quantity 1; most are still estimates, so check them before you order.</p></div>
-<h2>Before build day</h2><div class="card"><p class="meta"><b>Grown-up prep: {e(prep_time(m))}.</b> {e(m['prep']['what'])}</p>{e(g.get('grown_up_prep', ''))}</div>
+<h2>Before build day</h2><div class="oc-card"><p class="meta"><b>Grown-up prep: {e(prep_time(m))}.</b> {e(m['prep']['what'])}</p>{e(g.get('grown_up_prep', ''))}</div>
 <h2>Build it · about {mins / 60:.0f} hours{" (a guess until a family builds it)" if any(s.get("verify") for s in g["steps"]) else ""}</h2>{''.join(steps)}"""
     return page(f"Mission {n}: {m['name']} · {CRATE} guide", body)
 
@@ -347,8 +324,8 @@ def book_pages(m, parts) -> list[str]:
     """The mission book's pages in reading order, each one half a sheet of letter paper (5.5 x 8.5 in)."""
     n, g, p = m["mission"], m["guide"], m["page"]
     box = [r for pm in parts["missions"] if pm["mission"] == n for r in pm["rows"] if r.get("kind") == "part"]
-    pages = [f"""<div class="cover"><span class="eyebrow">{CRATE} · Mission {n} · {e(m['rank'])}</span><h1>{e(m['name'])}</h1>
-<p class="lede">My mission book</p><p class="power">{e(p['tile'])}</p><p class="who">This book belongs to: ____________________</p></div>""",
+    pages = [f"""<div class="cover"><span class="oc-eyebrow">{CRATE} · Mission {n} · {e(m['rank'])}</span><h1>{e(m['name'])}</h1>
+<p class="oc-lede">My mission book</p><p class="power">{e(p['tile'])}</p><p class="who">This book belongs to: ____________________</p></div>""",
              f"""<h2>Before build day</h2><p class="small"><b>For your grown-up ({e(prep_time(m))}).</b> {e(g.get('grown_up_prep', ''))}</p>
 <h2>What's in the box</h2><ul class="boxes">{''.join(f'<li>{e(r["name"])}</li>' for r in box)}</ul>
 <p class="small">Tick each one off as you lay it on the table.</p>"""]
@@ -389,41 +366,22 @@ def book_page(m, parts=None) -> str:
     screen = "".join(pg(i) for i in range(1, n + 1))
     booklet = "".join(f'<div class="side">{pg(a)}{pg(b)}</div>' for a, b in booklet_order(n))
     single = "".join(f'<div class="side">{pg(i)}{pg(i + 1)}</div>' for i in range(1, n + 1, 2))
-    how = f"""<div class="howto noprint"><span class="eyebrow">{CRATE} · Mission {m['mission']}</span><h1>{e(m['name'])}: mission book</h1>
-<p class="lede">{n} pages, half the size of a sheet of letter paper. Print it at home: no screen needed at the build table except Prusa's manual.</p>
+    how = f"""<div class="howto noprint"><span class="oc-eyebrow">{CRATE} · Mission {m['mission']}</span><h1>{e(m['name'])}: mission book</h1>
+<p class="oc-lede">{n} pages, half the size of a sheet of letter paper. Print it at home: no screen needed at the build table except Prusa's manual.</p>
 <div class="modes" role="radiogroup" aria-label="How to print">
 <label><input type="radio" name="mode" value="booklet" checked> <b>As a booklet</b>: print double-sided, flipping on the short edge, on {n // 4} sheets. Fold the stack in half and staple the fold twice.</label>
 <label><input type="radio" name="mode" value="single"> <b>One side only</b>: {n // 2} sheets, two pages each in reading order. Cut each sheet in half, stack the pages, and staple the top corner.</label></div>
-<p><button type="button" onclick="print()">Print</button></p></div>"""
+<p><button class="oc-btn" type="button" onclick="print()">Print</button></p></div>"""
     script = """<script>for (const r of document.querySelectorAll('[name=mode]')) r.addEventListener('change', () => { document.body.dataset.mode = r.value; });</script>"""
     body = f'{how}<div class="screen-pages noprint">{screen}</div><div class="print-booklet">{booklet}</div><div class="print-single">{single}</div>{script}'
     return (page(f"Mission {m['mission']}: {m['name']} mission book · {CRATE}", body)
-            .replace("</style>", BOOK_CSS + "</style>").replace('<div class="wrap">', '<div class="wrap book">', 1))
+            .replace("<!--oc:pattern:build-guide-->", f"<!--oc:pattern:build-guide--><!--oc:pattern:mission-book--><style>{BOOK_CSS}</style>", 1)
+            .replace('<div class="wrap">', '<div class="wrap book ocp-book">', 1))
 
 
 BOOK_CSS = """
-.book .page{--ink:#1E1630;--muted:#5A5070;--accent:#6B4FA0;--soft:#EEF3F8;--line:#CCD;color-scheme:light}  /* paper stays paper in dark mode */
-.book .page{width:5.5in;height:8.5in;box-sizing:border-box;padding:.42in .45in .5in;position:relative;overflow:hidden;background:#fff;color:#1E1630;font-size:10.5pt;line-height:1.4}
-.book .page h1{font-size:30pt;margin:.1in 0}.book .page h2{font-size:15pt;margin:.12in 0 .06in}.book .page h3{font-size:12pt;margin:0}.book .page p{margin:.05in 0}
-.book .page .eyebrow{color:#6B4FA0}.book .page .meta,.book .page .small{font-size:9pt;color:#334}.book .folio{position:absolute;bottom:.22in;left:0;right:0;text-align:center;font:9pt "JetBrains Mono",monospace;color:#556}
-.screen-pages{display:grid;gap:18px;justify-items:center}.screen-pages .page{box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:4px;max-width:100%;height:auto;aspect-ratio:5.5/8.5;overflow:hidden}
-@media (max-width:600px){.screen-pages .page{width:100%;font-size:9pt;overflow:visible;min-width:0}}
-.cover{display:grid;justify-items:center;text-align:center;gap:.08in;padding-top:.6in}.cover .power{font-size:13pt;max-width:3.6in}.cover .who{margin-top:1.4in}.cover.back{padding-top:2.5in}
-.bstep{display:grid;grid-template-columns:.38in 1fr;gap:.1in;margin-bottom:.14in}.bstep .num{width:.32in;height:.32in;border-radius:50%;background:#1E1630;color:#fff;display:grid;place-items:center;font:700 12pt "Chakra Petch",sans-serif}
-.bstep .check{background:#EFEAF7;border-radius:6px;padding:.05in .08in}
-.boxes{margin:.06in 0;padding:0;list-style:none}.boxes li{padding-left:.26in;position:relative;margin:.05in 0}.boxes li::before{content:"";position:absolute;left:0;top:.03in;width:.14in;height:.14in;border:1.5px solid #1E1630;border-radius:2px}
-.date{font-weight:700}
-.book table{width:100%;border-collapse:collapse;font-size:8.5pt}.book th,.book td{border:1px solid #889;padding:.03in}.book td{height:.42in}.book td.pts{font-size:7pt;color:#556}
-.lines{height:6.6in;background:repeating-linear-gradient(#fff 0 .32in,#BBC 0 calc(.32in + 1px))}
-.print-booklet,.print-single{display:none}
-.howto .modes{display:grid;gap:8px;margin:12px 0}.howto label{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-@media print{
-  @page{size:letter landscape;margin:0}
-  body{background:#fff}.book{padding:0;max-width:none;margin:0}.noprint,.nav,footer{display:none!important}
-  body:not([data-mode=single]) .print-booklet{display:block}body[data-mode=single] .print-single{display:block}
-  .side{display:flex;width:11in;height:8.5in;break-after:page;page-break-after:always}.side:last-child{break-after:auto}
-  .page{box-shadow:none;border-radius:0}
-}
+.ocp-book .cover{display:grid;justify-items:center;text-align:center;gap:.08in;padding-top:.6in}.ocp-book .cover .power{font-size:13pt;max-width:3.6in}
+.ocp-book .cover .who{margin-top:1.4in}.ocp-book .cover.back{padding-top:2.5in}
 """
 
 
@@ -481,7 +439,7 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None, ben
     crates = "".join(
         f'<a class="crate" role="listitem" href="#box-{m["mission"]}" aria-label="Mission {m["mission"]}, {e(m["name"])}, {usd(cost[m["mission"]], False)}">'
         f'<i style="height:{max(10, round(cost[m["mission"]] / top * 100))}%"></i><b>{m["mission"]}</b></a>' for m, _ in boxes)
-    tiles = "".join(f'<div class="tile"><b>{b}</b><span>{t}</span></div>' for b, t in [
+    tiles = "".join(f'<div class="oc-stat"><b>{b}</b><span>{t}</span></div>' for b, t in [
         (usd(year, False), "parts for the whole year, before shipping"),
         (usd(cost[1], False), "Mission 1, the printer kit and its first supplies"),
         (usd(cost[big], False), f"the biggest after Mission 1: Mission {big}, {e(by_n[big]['name'])}"),
@@ -505,11 +463,11 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None, ben
         pm = next((x for x in parts_doc["missions"] if x["mission"] == n), {})
         note = f'<p class="pitch">{e(pm["note"])}</p>' if pm.get("note") else ""
         cards.append(f"""<details class="box" id="box-{n}"><summary>
-<span class="badge-n" style="background:{e(m['color'])}">{n}</span>
+<span class="oc-badge" style="--c:{e(m['color'])}">{n}</span>
 <span class="sum-t"><h3>{e(m['name'])}</h3><span>{e(first_sentence(m['page']['pitch']))}</span></span>
 <span class="sum-r"><b>{usd(cost[n], False)}</b><span class="ahead">{ahead(box_lead(rows, stores))}</span><span class="prep">{e(prep_time(m).removesuffix(" (estimate)"))} of prep</span></span></summary>
 <div class="box-body"><p class="pitch">{e(m['page']['pitch'])}</p>{note}
-<div class="facts">{''.join(f'<span class="fact">{e(f)}</span>' for f in facts if f)}</div>
+<div class="facts">{''.join(f'<span class="oc-chip">{e(f)}</span>' for f in facts if f)}</div>
 <p class="prep-what"><b>Grown-up prep, {e(prep_time(m))}:</b> {e(m['prep']['what'])}</p>
 {order_table(rows, stores)}{extra}
 <div class="printlist"><b>Print:</b> {prints}</div></div></details>""")
@@ -534,7 +492,7 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None, ben
          f"is {big2_txt}, the biggest after the printer. "
          "Nothing says one box a month: give a big one two months."),
     ]
-    save_html = "".join(f'<div class="card"><h3>{e(t)}</h3><span class="big">{e(b)}</span><p>{e(x)}</p></div>' for t, b, x in save)
+    save_html = "".join(f'<div class="oc-card"><h3>{e(t)}</h3><span class="big">{e(b)}</span><p>{e(x)}</p></div>' for t, b, x in save)
     tests = "".join(f'<li><b>{e(t["title"])}</b> <span class="model">(Mission {t["mission"]}): {e(t["what"])}</span></li>'
                     for t in sorted(bench.values(), key=lambda t: t["mission"]) if t.get("status") == "open")
     by_kind: dict[str, list] = {}
@@ -554,6 +512,7 @@ def crate_page(parts_doc, features, missions, books: set[int] | None = None, ben
     return tpl
 
 
+DESIGN_PAGES = ("design/index.html", "design/tokens.json")      # the design system's reference page and its tokens
 IGNORED = {".DS_Store", "Thumbs.db"}                     # left by the computer's file browser; safe to remove
 
 
@@ -576,7 +535,8 @@ def build(out: Path) -> None:
             rel = p.relative_to(out)
             if p.name in IGNORED or p.is_dir():
                 return True
-            return str(rel) in (".nojekyll", "index.html", "crate.html", "crate.json") or (rel.parts[0] == "guide" and len(rel.parts) == 2 and p.suffix == ".html")
+            return (str(rel) in (".nojekyll", "index.html", "crate.html", "crate.json", *DESIGN_PAGES)
+                    or (rel.parts[0] == "guide" and len(rel.parts) == 2 and p.suffix == ".html"))
         unexpected = sorted(str(p.relative_to(out)) for p in out.rglob("*") if not ours(p))
         if unexpected:
             raise SystemExit(f"{out} has files this script didn't write ({', '.join(unexpected)}); not wiping it")
@@ -593,10 +553,13 @@ def build(out: Path) -> None:
             pages[f"guide/m{m['mission']:02d}-book.html"] = book_page(m, parts)
     pages = {rel: with_theme(text) if rel.endswith(".html") else text for rel, text in pages.items()}
     kit = _load_kit(ROOT)                      # read once, and before anything is deleted: a bad kit leaves the old site
+    pages["design/index.html"] = design.page(THEME, kit=kit, home="../", repo=f"https://github.com/{REPO}/tree/main/design")
+    pages["design/tokens.json"] = design.tokens_json(THEME)
     pages = {rel: with_review_loader(rel, text, kit) if rel.endswith(".html") else text for rel, text in pages.items()}
     if out.exists():
         shutil.rmtree(out)
     (out / "guide").mkdir(parents=True)
+    (out / "design").mkdir()
     for rel, text in pages.items():
         (out / rel).write_text(text)
 

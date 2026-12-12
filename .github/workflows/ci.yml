@@ -24,6 +24,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.0      # this action has no major-version tag
       - name: Keep parts, features, missions, guide and bench tests in sync
         run: uv run --locked python tools/check.py
+      - name: The design system theme passes its contrast check (design/theme.json and every rank and mission color)
+        run: uv run --locked opencrate design check
       - name: The check's rules and the built site, with coverage
         run: uv run --locked pytest --cov=tools --cov-report=term-missing:skip-covered --cov-fail-under=90
       - name: Build the public site

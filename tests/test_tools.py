@@ -450,7 +450,7 @@ def site(tmp_path_factory):
 
 def test_site_has_every_page(site):
     names = {str(p.relative_to(site)) for p in site.rglob("*.html")}
-    assert names == {"index.html", "crate.html", "guide/index.html", "guide/m01.html", "guide/m01-book.html"}
+    assert names == {"index.html", "crate.html", "guide/index.html", "guide/m01.html", "guide/m01-book.html", "design/index.html"}
     assert (site / ".nojekyll").exists()
 
 
@@ -783,8 +783,45 @@ def test_every_page_has_one_theme_toggle_and_its_script_in_the_head(site):
 def test_every_page_has_dark_colors_for_the_device_and_for_a_pick(site):
     for f in sorted(site.rglob("*.html")):
         text = f.read_text()
-        assert re.search(r"prefers-color-scheme: ?dark\) ?\{ ?:root:not\(\[data-theme=light\]\)", text), f
-        assert re.search(r":root\[data-theme=dark\] ?\{", text), f
+        assert re.search(r"prefers-color-scheme: ?dark\) ?\{ ?:root:where\(:not\(\[data-theme=light\]\)\)", text), f
+        assert re.search(r":root:where\(\[data-theme=dark\]\) ?\{", text), f
+
+
+# ---------- the design system (design/theme.json on opencrate.design) ----------
+
+def test_the_theme_passes_the_design_check_with_every_mission_and_rank_color():
+    from opencrate import design
+    from opencrate.kit import load as load_kit
+    theme = design.load(ROOT / "design" / "theme.json")
+    assert theme.name == "LayerUp" and theme.prefix == "lu"
+    assert design.check(theme, load_kit(ROOT)) == []
+
+
+def test_pages_use_tokens_not_raw_colors_or_fonts():
+    sources = {f.name: "".join(re.findall(r"<style>(.*?)</style>", f.read_text(), re.S)) for f in (ROOT / "site/templates").glob("*.html")}
+    sources["build_site.py"] = (ROOT / "tools/build_site.py").read_text()
+    for name, text in sources.items():
+        assert not re.findall(r"#[0-9A-Fa-f]{6}\b", text), name
+        assert "fonts.googleapis" not in text and "Chakra Petch" not in text, name
+
+
+def test_site_has_the_design_reference_page_and_tokens(site):
+    import json as _json
+    page = (site / "design/index.html").read_text()
+    assert "LayerUp design system" in page and "Every check passes" in page
+    tokens = _json.loads((site / "design/tokens.json").read_text())
+    assert tokens["color"]["accent"]["$value"]["hex"] == "#6B4FA0"
+    for f in ("index.html", "crate.html", "guide/index.html", "guide/m01.html", "guide/m01-book.html"):
+        text = (site / f).read_text()
+        assert "--oc-accent:#6B4FA0" in text and "fonts.googleapis.com" in text, f
+    assert ".ocp-book .page{" in (site / "guide/m01-book.html").read_text()
+    assert ".ocp-book" not in (site / "guide/m01.html").read_text()
+
+
+def test_every_page_uses_only_tokens_it_defines(site):
+    from opencrate import design
+    for f in sorted(site.rglob("*.html")):
+        assert design.undefined_tokens(f.read_text()) == set(), f
 
 
 def test_with_theme_needs_one_mark_and_a_title():
@@ -804,7 +841,7 @@ def test_each_mission_has_a_card_to_jump_to_with_its_details_folded_away(site):
     missions = _missions()
     for m in missions:
         assert kid.count(f'href="#mission-{m["mission"]}"') == 1 and kid.count(f'id="mission-{m["mission"]}"') == 1, m["mission"]
-    assert 'class="more"' in kid and "location.hash" in kid
+    assert 'class="more oc-more"' in kid and "location.hash" in kid
 
 
 def test_each_boxs_prep_counts_the_orders_its_parts_list_really_needs():
