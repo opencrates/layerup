@@ -19,4 +19,9 @@ Rules:
   must never be published; the tests scan the repo and site for them.
 - Validate before handing anything back: `uv run python tools/check.py`, `uv run pytest --cov=tools`, build the
   site and look at it.
+- Never break a real file to see if a test notices, not even for a moment: other sessions and reviewers test the same
+  folder. Make the break in a copy of the repo (Skywave's `tools/try_breaks.py` does this: `uv run python
+  tools/try_breaks.py FILE BREAKS TESTS` from a Skywave checkout) and throw the copy away.
+- A stuck test ends the whole pytest run after 120 seconds (`pytest-timeout`, thread method). Fix the stuck one first:
+  tests that failed earlier in that run show only as an `F`.
 - Commits are GPG-signed and end with `Co-Authored-By: AI`.

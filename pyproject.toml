@@ -9,10 +9,14 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "opencrate @ git+https://github.com/opencrates/format@v1.3.0",
+    "opencrate @ git+https://github.com/opencrates/format@v1.4.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "pytest-timeout>=2.4.0",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# A stuck test ends the whole run (the thread method; raising an error in it would keep the memory it used).
+timeout = 120
+timeout_method = "thread"
